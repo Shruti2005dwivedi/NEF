@@ -7,13 +7,13 @@ The mock back-translation checks fixed status label mappings.
 
 | Metric | Baseline | Shiksha Setu |
 | --- | ---: | ---: |
-| Skills Preserved | 32 | 30 |
-| Skills Omitted | 1 | 3 |
+| Skills Preserved | 33 | 33 |
+| Skills Omitted | 0 | 0 |
 | Skills Invented | 4 | 0 |
 | Status Flips | 11 | 0 |
 | Unassessed Harmful Flips | 11 | 0 |
 | Schema Valid Cases | 0 | 30 |
-| Grounded Observations | 0 | 30 |
+| Grounded Observations | 0 | 33 |
 | Backtranslation Mismatches | 0 | 0 |
 | Schema Validity Rate | 0.0% | 100.0% |
 | Evidence Grounding Rate | 0.0% | 100.0% |

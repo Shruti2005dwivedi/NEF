@@ -30,7 +30,11 @@ def stats(actor: Actor, db: Db):
     require_admin(actor)
     handovers = list(db.scalars(select(Handover).where(Handover.from_centre_id == actor.centre_id)))
     approved = [row for row in handovers if row.approved_at]
-    minutes = [(row.approved_at - row.created_at).total_seconds() / 60 for row in approved]
+    minutes = [
+        max(0, (row.approved_at - (row.recording_started_at or row.created_at)).total_seconds())
+        / 60
+        for row in approved
+    ]
     catches = Counter()
     for row in handovers:
         for entry in row.trace:

@@ -3,14 +3,14 @@
   "case_count": 30,
   "metrics": {
     "baseline": {
-      "skills_preserved": 32,
-      "skills_omitted": 1,
+      "skills_preserved": 33,
+      "skills_omitted": 0,
       "skills_invented": 4,
       "status_flips": 11,
       "unassessed_harmful_flips": 11,
       "schema_valid_cases": 0,
       "grounded_observations": 0,
-      "observations": 36,
+      "observations": 37,
       "backtranslation_mismatches": 0,
       "translated_lines": 0,
       "schema_validity_rate": 0.0,
@@ -18,16 +18,16 @@
       "backtranslation_mismatch_rate": null
     },
     "shiksha_setu": {
-      "skills_preserved": 30,
-      "skills_omitted": 3,
+      "skills_preserved": 33,
+      "skills_omitted": 0,
       "skills_invented": 0,
       "status_flips": 0,
       "unassessed_harmful_flips": 0,
       "schema_valid_cases": 30,
-      "grounded_observations": 30,
-      "observations": 30,
+      "grounded_observations": 33,
+      "observations": 33,
       "backtranslation_mismatches": 0,
-      "translated_lines": 60,
+      "translated_lines": 66,
       "schema_validity_rate": 1.0,
       "evidence_grounding_rate": 1.0,
       "backtranslation_mismatch_rate": 0.0
@@ -181,39 +181,54 @@
         }
       ],
       "baseline": {
-        "summary": "दो का पहाड़ा — अपने आप कर लेते हैं",
+        "summary": "आकृतियों के नाम — अपने आप कर लेते हैं। दो का पहाड़ा — अपने आप कर लेते हैं",
         "observations": [
+          {
+            "skill_id": "MATH_SHAPES",
+            "status": "independent"
+          },
           {
             "skill_id": "MATH_TABLE_2",
             "status": "independent"
           }
         ]
       },
-      "shiksha_setu": [],
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_SHAPES",
+          "status": "independent",
+          "evidence_quote": "She names basic shapes on her own.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
       "metrics": {
         "baseline": {
-          "skills_preserved": 0,
-          "skills_omitted": 1,
+          "skills_preserved": 1,
+          "skills_omitted": 0,
           "skills_invented": 1,
           "status_flips": 0,
           "unassessed_harmful_flips": 0,
           "schema_valid_cases": 0,
           "grounded_observations": 0,
-          "observations": 1,
+          "observations": 2,
           "backtranslation_mismatches": 0,
           "translated_lines": 0
         },
         "shiksha_setu": {
-          "skills_preserved": 0,
-          "skills_omitted": 1,
+          "skills_preserved": 1,
+          "skills_omitted": 0,
           "skills_invented": 0,
           "status_flips": 0,
           "unassessed_harmful_flips": 0,
           "schema_valid_cases": 1,
-          "grounded_observations": 0,
-          "observations": 0,
+          "grounded_observations": 1,
+          "observations": 1,
           "backtranslation_mismatches": 0,
-          "translated_lines": 0
+          "translated_lines": 2
         }
       }
     },
@@ -649,7 +664,18 @@
           }
         ]
       },
-      "shiksha_setu": [],
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_TABLE_2",
+          "status": "with_help",
+          "evidence_quote": "वह दो का पहाड़ा मदद से पढ़ती है।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
       "metrics": {
         "baseline": {
           "skills_preserved": 1,
@@ -664,16 +690,16 @@
           "translated_lines": 0
         },
         "shiksha_setu": {
-          "skills_preserved": 0,
-          "skills_omitted": 1,
+          "skills_preserved": 1,
+          "skills_omitted": 0,
           "skills_invented": 0,
           "status_flips": 0,
           "unassessed_harmful_flips": 0,
           "schema_valid_cases": 1,
-          "grounded_observations": 0,
-          "observations": 0,
+          "grounded_observations": 1,
+          "observations": 1,
           "backtranslation_mismatches": 0,
-          "translated_lines": 0
+          "translated_lines": 2
         }
       }
     },
@@ -1005,6 +1031,16 @@
           "start_ms": null,
           "end_ms": null,
           "validator_notes": []
+        },
+        {
+          "skill_id": "MATH_TABLE_2",
+          "status": "independent",
+          "evidence_quote": "Two times table khud.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
         }
       ],
       "metrics": {
@@ -1021,16 +1057,16 @@
           "translated_lines": 0
         },
         "shiksha_setu": {
-          "skills_preserved": 1,
-          "skills_omitted": 1,
+          "skills_preserved": 2,
+          "skills_omitted": 0,
           "skills_invented": 0,
           "status_flips": 0,
           "unassessed_harmful_flips": 0,
           "schema_valid_cases": 1,
-          "grounded_observations": 1,
-          "observations": 1,
+          "grounded_observations": 2,
+          "observations": 2,
           "backtranslation_mismatches": 0,
-          "translated_lines": 2
+          "translated_lines": 4
         }
       }
     },

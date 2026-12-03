@@ -10,10 +10,12 @@ export function VoiceRecorder({
   maxSeconds,
   audio,
   onChange,
+  onStart,
 }: {
   maxSeconds: number;
   audio: Blob | undefined;
   onChange: (audio?: Blob) => void;
+  onStart?: () => void;
 }) {
   const copy = useCopy();
   const recorder = useRef<MediaRecorder>();
@@ -131,6 +133,7 @@ export function VoiceRecorder({
       startTime.current = performance.now();
       setSeconds(0);
       media.start();
+      onStart?.();
       setMode("recording");
       draw();
     } catch (reason) {

@@ -1,4 +1,4 @@
-const SHELL = "shiksha-shell-v2";
+const SHELL = "shiksha-shell-v3";
 const ROUTES = new Set(["/", "/login", "/dashboard", "/handover/new", "/scan", "/privacy"]);
 const SYNC = "shiksha-handovers";
 
@@ -117,6 +117,7 @@ async function flushQueue() {
       form.set("child_id", String(note.childId));
       form.set("hint", note.hint);
       form.set("submission_key", note.id);
+      if (note.startedAt) form.set("recording_started_at", note.startedAt);
       if (note.text) form.set("text", note.text);
       if (note.sample) form.set("sample", note.sample);
       if (note.audio)

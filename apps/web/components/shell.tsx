@@ -45,9 +45,11 @@ export function useDemoLogin() {
 
 export function Shell({ children }: { children: ReactNode }) {
   const [signedIn, setSignedIn] = useState(false);
+  const [openingDemo, setOpeningDemo] = useState(false);
   const { lang, setLang, dark, setDark, demo, setDemo } = useSettings();
   const copy = useCopy();
   const router = useRouter();
+  const loginDemo = useDemoLogin();
 
   useEffect(() => {
     const sync = () => setSignedIn(Boolean(getToken()));
@@ -80,7 +82,18 @@ export function Shell({ children }: { children: ReactNode }) {
               <input
                 type="checkbox"
                 checked={demo}
-                onChange={(event) => setDemo(event.target.checked)}
+                disabled={openingDemo}
+                onChange={async (event) => {
+                  if (event.target.checked) {
+                    setOpeningDemo(true);
+                    await loginDemo();
+                    setOpeningDemo(false);
+                  } else {
+                    setDemo(false);
+                    setToken(null);
+                    router.push("/");
+                  }
+                }}
               />
               {copy("Demo mode", "डेमो मोड", "डेमो मोड")}
             </label>
@@ -105,6 +118,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <Button
                 variant="ghost"
                 onClick={() => {
+                  setDemo(false);
                   setToken(null);
                   router.push("/");
                 }}

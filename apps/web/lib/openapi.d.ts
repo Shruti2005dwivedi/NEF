@@ -582,6 +582,8 @@ export interface components {
             hint: string;
             /** Submission Key */
             submission_key?: string | null;
+            /** Recording Started At */
+            recording_started_at?: string | null;
         };
         /** Body_public_followup_audio_public_card__credential__followups_audio_post */
         Body_public_followup_audio_public_card__credential__followups_audio_post: {

@@ -4,7 +4,6 @@ from io import BytesIO
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import deps, seed
@@ -69,7 +68,7 @@ def test_handover_flow(api, languages):
     assert client.get(public_path).status_code == 404
     fresh = client.post(card_path + "/share", json={}, headers=headers).json()
     with Session(engine) as session:
-        session.scalar(select(Card)).expires_at = utc_now() - timedelta(seconds=1)
+        session.get(Card, card["card_id"]).expires_at = utc_now() - timedelta(seconds=1)
         session.commit()
     assert client.get("/public/card/" + fresh["token"]).status_code == 404
 

@@ -571,7 +571,14 @@ export default function Review({ params }: { params: { id: string } }) {
                 onClick={() =>
                   action(async () => {
                     await persist();
-                    await api(path + "/approve", post({ languages }));
+                    try {
+                      await api(path + "/approve", post({ languages }));
+                    } catch (reason) {
+                      await api<Handover>(path)
+                        .then((snapshot) => setData([snapshot, skills]))
+                        .catch(() => undefined);
+                      throw reason;
+                    }
                     router.push(path.replace("/handovers/", "/handover/") + "/card");
                   })
                 }

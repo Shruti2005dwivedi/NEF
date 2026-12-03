@@ -38,7 +38,9 @@ export function NewNote() {
   const [hint, setHint] = useState("auto");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [stage, setStage] = useState("");
   const submissionKey = useRef("");
+  const recordingStarted = useRef("");
   const load = useCallback(async () => {
     const owner = principal();
     if (!owner) return [];
@@ -66,6 +68,7 @@ export function NewNote() {
         owner: principal(),
         childId: Number(childId),
         hint,
+        startedAt: !sample && mode === "audio" ? recordingStarted.current : undefined,
         sample: sample || undefined,
         audio: !sample && mode === "audio" ? audio : undefined,
         text: !sample && mode === "text" ? text.trim() : undefined,
@@ -73,7 +76,7 @@ export function NewNote() {
       await queueNote(note);
       if (navigator.onLine) {
         try {
-          const handover = await finishNote(note);
+          const handover = await finishNote(note, setStage);
           router.push(`/handover/${handover.id}/review`);
           return;
         } catch (reason) {
@@ -93,6 +96,7 @@ export function NewNote() {
       setError((reason as Error).message);
     } finally {
       setBusy(false);
+      setStage("");
     }
   }
 
@@ -182,7 +186,14 @@ export function NewNote() {
             {SAMPLES.find((item) => item.file === sample)?.[lang]}
           </p>
         ) : mode === "audio" ? (
-          <VoiceRecorder audio={audio} onChange={setAudio} maxSeconds={90} />
+          <VoiceRecorder
+            audio={audio}
+            onChange={setAudio}
+            maxSeconds={90}
+            onStart={() => {
+              recordingStarted.current = new Date().toISOString();
+            }}
+          />
         ) : (
           <label>
             {copy("Teacher note", "शिक्षक का नोट", "शिक्षकांची नोंद")}
@@ -215,6 +226,27 @@ export function NewNote() {
           </div>
         )}
         {error && <Problem message={error} />}
+        {stage && (
+          <p role="status" className="notice">
+            {stage === "asr"
+              ? copy(
+                  "Transcribing the note…",
+                  "नोट की प्रतिलिपि बन रही है…",
+                  "नोंदीचा मजकूर तयार होत आहे…",
+                )
+              : stage === "extraction"
+                ? copy(
+                    "Checking extracted skills…",
+                    "निकाले गए कौशल जाँच रहे हैं…",
+                    "निवडलेली कौशल्ये तपासत आहोत…",
+                  )
+                : copy(
+                    "Checking the card languages…",
+                    "कार्ड की भाषाएँ जाँच रहे हैं…",
+                    "कार्डच्या भाषा तपासत आहोत…",
+                  )}
+          </p>
+        )}
         <Button
           disabled={busy || !validChild || !(sample || (mode === "audio" ? audio : text.trim()))}
         >

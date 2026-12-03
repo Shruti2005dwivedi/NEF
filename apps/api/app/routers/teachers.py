@@ -125,7 +125,9 @@ def timeline_for(db, row):
         }
         approved = handover.approved_at is not None
         handovers.append(
-            serialize(handover, "id", "status", "created_at", "approved_at", "from_centre_id")
+            serialize(
+                handover, "id", "child_id", "status", "created_at", "approved_at", "from_centre_id"
+            )
             | {
                 "from_centre": db.get(Centre, handover.from_centre_id).name,
                 "skills_gained": sorted(skills - previous)

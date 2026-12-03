@@ -1,12 +1,24 @@
 import re
+import unicodedata
 
 from app.services.extract.base import Status
 from app.services.taxonomy import LEXICON
 
 
 def contains(text: str, term: str) -> bool:
-    return (
-        re.search(r"(?<!\w)" + re.escape(term.casefold()) + r"(?!\w)", text.casefold()) is not None
+    text = unicodedata.normalize("NFC", text.casefold())
+    term = unicodedata.normalize("NFC", term.casefold())
+    for match in re.finditer(re.escape(term), text):
+        left = text[match.start() - 1] if match.start() else ""
+        right = text[match.end() : match.end() + 1]
+        if not (word_character(left) or word_character(right)):
+            return True
+    return False
+
+
+def word_character(character: str) -> bool:
+    return bool(character) and (
+        character.isalnum() or character == "_" or unicodedata.category(character).startswith("M")
     )
 
 

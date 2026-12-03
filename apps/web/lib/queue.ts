@@ -6,6 +6,7 @@ export type QueuedNote = {
   owner: number;
   childId: number;
   hint: string;
+  startedAt?: string;
   audio?: Blob;
   text?: string;
   sample?: string;
@@ -98,6 +99,7 @@ export async function sendNote(note: QueuedNote) {
   data.set("child_id", String(note.childId));
   data.set("hint", note.hint);
   data.set("submission_key", note.id);
+  if (note.startedAt) data.set("recording_started_at", note.startedAt);
   if (note.audio) {
     const format = note.audio.type.split(";")[0].split("/")[1] || "webm";
     data.set("audio", note.audio, "recording." + (format === "mp4" ? "m4a" : format));
@@ -107,15 +109,32 @@ export async function sendNote(note: QueuedNote) {
   return api<Handover>("/handovers", { method: "POST", body: data });
 }
 
-export async function finishNote(note: QueuedNote) {
+export async function finishNote(note: QueuedNote, onProgress?: (stage: string) => void) {
   const result = await sendNote(note);
   await (await db()).delete("notes", note.id);
   window.dispatchEvent(new Event("shiksha-queue"));
   if (result.status === "draft") {
+    const path = `/handovers/${result.id}`;
+    onProgress?.("asr");
+    let active = true;
+    const timer = onProgress
+      ? window.setInterval(async () => {
+          try {
+            const update = await api<Handover>(path);
+            const step = update.trace.at(-1)?.step;
+            if (active && step) onProgress(step);
+          } catch {
+            // The processing request remains the source of truth.
+          }
+        }, 850)
+      : undefined;
     try {
-      return await api<Handover>(`/handovers/${result.id}/process`, post());
+      return await api<Handover>(path + "/process", post());
     } catch {
       return result;
+    } finally {
+      active = false;
+      window.clearInterval(timer);
     }
   }
   return result;

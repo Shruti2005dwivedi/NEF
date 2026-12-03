@@ -69,6 +69,7 @@ class Handover(Base):
     teacher_edited = mapped_column(Boolean, default=False, nullable=False)
     needs_rerecord = mapped_column(Boolean, default=False, nullable=False)
     submission_key = mapped_column(String(64), unique=True, nullable=True)
+    recording_started_at = mapped_column(DateTime, nullable=True)
     created_at = mapped_column(DateTime, default=utc_now, nullable=False)
     approved_at = mapped_column(DateTime, nullable=True)
 

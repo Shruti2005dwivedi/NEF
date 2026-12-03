@@ -12,9 +12,10 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "retain-on-failure",
-    launchOptions: process.env.E2E_BROWSER_EXECUTABLE
-      ? { executablePath: process.env.E2E_BROWSER_EXECUTABLE }
-      : undefined,
+    launchOptions: {
+      executablePath: process.env.E2E_BROWSER_EXECUTABLE,
+      args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
+    },
   },
   projects: [
     {

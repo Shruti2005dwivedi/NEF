@@ -1657,6 +1657,18 @@
               }
             ],
             "title": "Submission Key"
+          },
+          "recording_started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recording Started At"
           }
         },
         "type": "object",

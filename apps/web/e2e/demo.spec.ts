@@ -95,5 +95,44 @@ test("queues a typed note through an offline reload and syncs it", async ({ page
   await context.setOffline(false);
   await expect(page.getByText("1 waiting to sync")).toHaveCount(0);
   await page.goto("/dashboard");
-  await expect(page.getByRole("link", { name: "Open review" }).first()).toBeVisible();
+  await page.getByRole("link", { name: "Open review" }).first().click();
+  await expect(page.locator(".transcript")).toContainText("We haven't tried subtraction.");
+});
+
+test("checks app installation metadata, locale, and recording controls", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/privacy");
+  await expect(page.getByRole("heading", { name: "Privacy and your choices" })).toBeVisible();
+  const manifest = await page.request.get("/manifest.webmanifest");
+  expect(await manifest.json()).toMatchObject({
+    display: "standalone",
+    icons: expect.arrayContaining([
+      expect.objectContaining({ sizes: "192x192" }),
+      expect.objectContaining({ sizes: "512x512" }),
+    ]),
+  });
+  await page.getByRole("combobox", { name: "Language" }).selectOption("mr");
+  await expect(page.locator("html")).toHaveAttribute("lang", "mr");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "mr");
+  await page.getByRole("combobox", { name: "भाषा" }).selectOption("en");
+  await page.goto("/");
+  await page.getByRole("checkbox", { name: "Demo mode" }).click();
+  await expect(page.getByRole("heading", { name: "Hello, Asha" })).toBeVisible();
+  await page.getByRole("link", { name: "New handover", exact: true }).click();
+  await context.grantPermissions(["microphone"]);
+  await page.getByRole("button", { name: "Record note" }).click();
+  await page.getByRole("button", { name: "Pause" }).click();
+  await page.getByRole("button", { name: "Resume" }).click();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.locator("audio")).toHaveAttribute("src", /^blob:/);
+  await page.getByRole("button", { name: "Redo" }).click();
+  await expect(page.locator("audio")).toHaveCount(0);
+  await page.goto("/admin");
+  await expect(page.getByRole("heading", { name: "Centre insights" })).toBeVisible();
+  await page.getByRole("link", { name: "Evaluation" }).click();
+  await expect(page.getByRole("heading", { name: "Synthetic evaluation" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

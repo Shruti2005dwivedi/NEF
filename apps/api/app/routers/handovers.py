@@ -1,6 +1,10 @@
+import json
+import logging
 import mimetypes
 import secrets
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Annotated
 
 import httpx
 from fastapi import APIRouter, Form, HTTPException, UploadFile
@@ -16,9 +20,11 @@ from app.services.cards.renderer import render_card
 from app.services.provider_http import ProviderError
 from app.services.providers import asr_provider, backtranslator, extractor
 from app.services.taxonomy import TAXONOMY, load_data
+from app.services.validators.evidence import evidence_span
 from app.services.validators.pipeline import process, validate_translation
 
 router = APIRouter(prefix="/handovers")
+logger = logging.getLogger("uvicorn.error")
 AUDIO_TYPES = {"audio/webm", "audio/wav", "audio/x-wav", "audio/mpeg", "audio/mp4", "audio/ogg"}
 AUDIO_LIMIT = 5 * 1024 * 1024
 OBS_FIELDS = (
@@ -50,6 +56,19 @@ def audio_signature(content: bytes, audio_type: str) -> bool:
 def response_for(db, row, languages=("en", "mr")):
     observations = rows_for(db, row.id)
     card = db.scalar(select(Card).where(Card.handover_id == row.id))
+    trace = []
+    for entry in row.trace:
+        if entry["step"] == "extraction":
+            transcript = row.transcript or next(
+                (item["result"]["text"] for item in row.trace if item["step"] == "asr"), ""
+            )
+            grounded = []
+            for item in entry["result"]["observations"]:
+                span = evidence_span(transcript, item["evidence_quote"])
+                quote = transcript[span[0] : span[1]] if span is not None else None
+                grounded.append(item | {"evidence_quote": quote})
+            entry = entry | {"result": {"observations": grounded}}
+        trace.append(entry)
     return serialize(
         row,
         "id",
@@ -58,10 +77,10 @@ def response_for(db, row, languages=("en", "mr")):
         "transcript",
         "created_at",
         "approved_at",
-        "trace",
         "needs_rerecord",
         "teacher_edited",
     ) | {
+        "trace": trace,
         "has_audio": bool(row.audio_path),
         "sample": row.audio_filename
         if not row.audio_path and row.audio_filename in load_data("samples.json")
@@ -111,6 +130,16 @@ def require_consent(db, handover):
         raise HTTPException(409, "Guardian consent is required.")
 
 
+def valid_start(value: datetime | None):
+    if value is None:
+        return None
+    start = value.astimezone(UTC).replace(tzinfo=None) if value.tzinfo else value
+    now = utc_now()
+    return (
+        min(start, now) if now - timedelta(days=7) <= start <= now + timedelta(minutes=5) else None
+    )
+
+
 @router.get("", response_model=list[HandoverSummary])
 def list_handovers(actor: Actor, db: Db):
     query = select(Handover).where(Handover.from_centre_id == actor.centre_id)
@@ -130,6 +159,7 @@ def create_handover(
     sample: str | None = Form(None),
     hint: str = Form("en"),
     submission_key: str | None = Form(None, max_length=64),
+    recording_started_at: Annotated[datetime | None, Form()] = None,
 ):
     child = child_for(db, actor, child_id)
     if child.consent_status != "granted":
@@ -153,6 +183,7 @@ def create_handover(
         transcript=transcript,
         language_hint=hint,
         submission_key=key,
+        recording_started_at=valid_start(recording_started_at),
     )
     db.add(row)
     try:
@@ -251,6 +282,18 @@ def process_handover(handover_id: int, actor: Actor, db: Db):
         db.add(Observation(handover_id=row.id, **item.model_dump()))
     audit(db, actor.id, "handover_processed", f"handover:{row.id}")
     db.commit()
+    logger.info(
+        "%s",
+        json.dumps(
+            {
+                "event": "handover_processed",
+                "asr": asr_name,
+                "extractor": settings.llm,
+                "observation_count": len(result.observations),
+                "needs_rerecord": result.needs_rerecord,
+            }
+        ),
+    )
     return response_for(db, row)
 
 

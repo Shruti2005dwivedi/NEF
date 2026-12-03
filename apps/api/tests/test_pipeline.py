@@ -55,6 +55,8 @@ def test_rerecord_and_audio_alignment():
 def test_banned_terms_and_evidence():
     assert has_banned_terms("This pupil is slow.")
     assert not has_banned_terms("Work at your pace.")
+    assert not has_banned_terms("दोनचा पाढा")
+    assert has_banned_terms("तो ढ आहे.")
     assert evidence_span("She reads sentences.", "She read sentences.") == (0, 20)
     assert evidence_span("She reads sentences.", "Uses an abacus") is None
 
@@ -104,3 +106,11 @@ def test_translation_mismatch_blocks_approval():
 def test_self_correction_overrides_positive_claim():
     note = Transcript(text="She does subtraction alone. No wait, she cannot.", language="en")
     assert process(note, RuleBased()).observations[0].status == "not_assessed"
+
+
+def test_multiplication_table_is_not_filtered_as_a_banned_term():
+    note = Transcript(text="दोनचा पाढा ती स्वतः म्हणते.", language="mr")
+    result = process(note, RuleBased())
+    assert [(row.skill_id, row.status) for row in result.observations] == [
+        ("MATH_TABLE_2", "independent")
+    ]
