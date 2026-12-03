@@ -9,11 +9,18 @@ class AnthropicJSON:
         self.model = model
 
     def generate(self, instruction: str, content: str, schema: dict) -> str:
-        result = provider_json(httpx.post(
-            "https://api.anthropic.com/v1/messages",
-            headers={"x-api-key": self.key, "anthropic-version": "2023-06-01"}, timeout=20,
-            json={"model": self.model, "max_tokens": 4096, "system": instruction,
-                  "messages": [{"role": "user", "content": content}],
-                  "output_config": {"format": {"type": "json_schema", "schema": schema}}},
-        ))
+        result = provider_json(
+            httpx.post(
+                "https://api.anthropic.com/v1/messages",
+                headers={"x-api-key": self.key, "anthropic-version": "2023-06-01"},
+                timeout=20,
+                json={
+                    "model": self.model,
+                    "max_tokens": 4096,
+                    "system": instruction,
+                    "messages": [{"role": "user", "content": content}],
+                    "output_config": {"format": {"type": "json_schema", "schema": schema}},
+                },
+            )
+        )
         return "".join(block["text"] for block in result["content"] if block["type"] == "text")

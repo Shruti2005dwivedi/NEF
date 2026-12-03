@@ -9,4 +9,6 @@ node_modules/
 playwright-report/
 test-results/
 *.db
+*.tsbuildinfo
+.coverage
 storage/

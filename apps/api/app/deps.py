@@ -16,11 +16,13 @@ def build_engine(database_url: str):
         Path(url.database).parent.mkdir(parents=True, exist_ok=True)
     engine = create_engine(url, connect_args={"check_same_thread": False} if sqlite else {})
     if sqlite:
+
         @event.listens_for(engine, "connect")
         def enable_foreign_keys(connection, _record):
             cursor = connection.cursor()
             cursor.execute("PRAGMA foreign_keys=ON")
             cursor.close()
+
     return engine
 
 

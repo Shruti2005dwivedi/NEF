@@ -1,13 +1,9 @@
 from alembic import context
-
 from app.deps import engine
 from app.models import Base
 
-
 if context.is_offline_mode():
-    context.configure(
-        url=engine.url, target_metadata=Base.metadata, literal_binds=True
-    )
+    context.configure(url=engine.url, target_metadata=Base.metadata, literal_binds=True)
     with context.begin_transaction():
         context.run_migrations()
 else:

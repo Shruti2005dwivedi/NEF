@@ -2,7 +2,6 @@ from typing import Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field
 
-
 Status = Literal["independent", "with_help", "not_assessed"]
 
 

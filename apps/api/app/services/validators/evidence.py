@@ -1,4 +1,5 @@
 import re
+
 from rapidfuzz.fuzz import ratio
 
 
@@ -17,7 +18,7 @@ def evidence_span(transcript: str, quote: str) -> tuple[int, int] | None:
             if start + width > len(words):
                 break
             end = words[start + width - 1].end()
-            span = transcript[word.start():end]
+            span = transcript[word.start() : end]
             similarity = ratio(span.casefold(), quote.casefold())
             if similarity >= score:
                 best, score = (word.start(), end), similarity

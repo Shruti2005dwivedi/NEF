@@ -8,7 +8,6 @@ from app.deps import get_db
 from app.models import AuditLog, Child, Handover, Observation, Teacher
 from app.security import current_teacher
 
-
 Db = Annotated[Session, Depends(get_db)]
 Actor = Annotated[Teacher, Depends(current_teacher)]
 
@@ -28,9 +27,13 @@ def handover_for(db, teacher, handover_id):
 
 
 def rows_for(db, handover_id):
-    return list(db.scalars(select(Observation).where(
-        Observation.handover_id == handover_id
-    ).order_by(Observation.id)))
+    return list(
+        db.scalars(
+            select(Observation)
+            .where(Observation.handover_id == handover_id)
+            .order_by(Observation.id)
+        )
+    )
 
 
 def audit(db, actor, action, entity):

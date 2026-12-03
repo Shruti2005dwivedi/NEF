@@ -10,12 +10,15 @@ from app.services.validators.evidence import evidence_span
 from app.services.validators.pipeline import process
 
 
-@pytest.mark.parametrize("text", [
-    "We haven't tried subtraction yet.",
-    "घटाव अभी नहीं सिखाया।",
-    "वजाबाकी अजून शिकवली नाही.",
-    "Subtraction tried nahi.",
-])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "We haven't tried subtraction yet.",
+        "घटाव अभी नहीं सिखाया।",
+        "वजाबाकी अजून शिकवली नाही.",
+        "Subtraction tried nahi.",
+    ],
+)
 def test_untried_subtraction(text):
     result = process(MockASR().transcribe(text=text), RuleBased())
     assert [(row.skill_id, row.status) for row in result.observations] == [
@@ -28,15 +31,21 @@ def test_untried_subtraction(text):
 def test_mock_provider_fixtures(filename):
     result = process(MockASR().transcribe(filename=filename), RuleBased(), ("hi", "mr"))
     assert {row.status for row in result.observations} == {
-        "independent", "with_help", "not_assessed"
+        "independent",
+        "with_help",
+        "not_assessed",
     }
 
 
 def test_rerecord_and_audio_alignment():
     transcript = Transcript(
-        text="Subtraction alone.", language="en", confidence=0.4,
-        words=[Word(text="Subtraction", start_ms=10, end_ms=100),
-               Word(text="alone.", start_ms=101, end_ms=200)],
+        text="Subtraction alone.",
+        language="en",
+        confidence=0.4,
+        words=[
+            Word(text="Subtraction", start_ms=10, end_ms=100),
+            Word(text="alone.", start_ms=101, end_ms=200),
+        ],
     )
     result = process(transcript, RuleBased())
     assert result.approval_blocked and result.needs_rerecord
@@ -55,16 +64,25 @@ class FixedExtraction:
         self.quote = quote
 
     def extract(self, transcript):
-        return Extraction(observations=[Candidate(
-            skill_id="MATH_SUB_1D", status="independent",
-            evidence_quote=self.quote, confidence=1,
-        )])
+        return Extraction(
+            observations=[
+                Candidate(
+                    skill_id="MATH_SUB_1D",
+                    status="independent",
+                    evidence_quote=self.quote,
+                    confidence=1,
+                )
+            ]
+        )
 
 
 def test_malformed_claims_are_dropped_or_downgraded():
     note = Transcript(text="We mentioned subtraction.", language="en")
     assert not process(note, FixedExtraction("She can subtract alone.")).observations
-    assert process(note, FixedExtraction("We mentioned subtraction.")).observations[0].status == "not_assessed"
+    assert (
+        process(note, FixedExtraction("We mentioned subtraction.")).observations[0].status
+        == "not_assessed"
+    )
 
 
 def test_truncated_evidence_does_not_bypass_negation():
@@ -86,4 +104,3 @@ def test_translation_mismatch_blocks_approval():
 def test_self_correction_overrides_positive_claim():
     note = Transcript(text="She does subtraction alone. No wait, she cannot.", language="en")
     assert process(note, RuleBased()).observations[0].status == "not_assessed"
-

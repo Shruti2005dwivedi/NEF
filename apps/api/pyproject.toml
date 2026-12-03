@@ -1,0 +1,20 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+explicit_package_bases = true
+follow_imports = "skip"
+no_site_packages = true
+ignore_missing_imports = true
+files = ["app/services"]
+
+[tool.coverage.run]
+source = ["app.services"]
+
+[tool.coverage.report]
+show_missing = true

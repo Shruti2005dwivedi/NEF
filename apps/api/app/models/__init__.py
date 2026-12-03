@@ -51,7 +51,9 @@ class Handover(Base):
     __tablename__ = "handovers"
 
     id = mapped_column(Integer, primary_key=True)
-    child_id = mapped_column(Integer, ForeignKey("children.id", ondelete="CASCADE"), index=True, nullable=False)
+    child_id = mapped_column(
+        Integer, ForeignKey("children.id", ondelete="CASCADE"), index=True, nullable=False
+    )
     from_teacher_id = mapped_column(Integer, ForeignKey("teachers.id"), nullable=False)
     from_centre_id = mapped_column(Integer, ForeignKey("centres.id"), nullable=False)
     to_centre_id = mapped_column(Integer, ForeignKey("centres.id"), nullable=True)
@@ -75,7 +77,9 @@ class Observation(Base):
     __tablename__ = "observations"
 
     id = mapped_column(Integer, primary_key=True)
-    handover_id = mapped_column(Integer, ForeignKey("handovers.id", ondelete="CASCADE"), index=True, nullable=False)
+    handover_id = mapped_column(
+        Integer, ForeignKey("handovers.id", ondelete="CASCADE"), index=True, nullable=False
+    )
     skill_id = mapped_column(String(48), ForeignKey("skills.id"), nullable=False)
     status = mapped_column(String(20), nullable=False)
     evidence_quote = mapped_column(Text, default=str, nullable=False)
@@ -90,7 +94,9 @@ class Card(Base):
     __tablename__ = "cards"
 
     id = mapped_column(Integer, primary_key=True)
-    handover_id = mapped_column(Integer, ForeignKey("handovers.id", ondelete="CASCADE"), index=True, nullable=False)
+    handover_id = mapped_column(
+        Integer, ForeignKey("handovers.id", ondelete="CASCADE"), index=True, nullable=False
+    )
     version = mapped_column(Integer, default=1, nullable=False)
     lang_pair = mapped_column(JSON, nullable=False)
     pdf_path = mapped_column(String(300), nullable=True)
@@ -104,7 +110,9 @@ class CardView(Base):
     __tablename__ = "card_views"
 
     id = mapped_column(Integer, primary_key=True)
-    card_id = mapped_column(Integer, ForeignKey("cards.id", ondelete="CASCADE"), index=True, nullable=False)
+    card_id = mapped_column(
+        Integer, ForeignKey("cards.id", ondelete="CASCADE"), index=True, nullable=False
+    )
     viewer_teacher_id = mapped_column(Integer, ForeignKey("teachers.id"), nullable=True)
     viewed_at = mapped_column(DateTime, default=utc_now, nullable=False)
     acknowledged = mapped_column(Boolean, default=False, nullable=False)
@@ -114,7 +122,9 @@ class FollowUp(Base):
     __tablename__ = "follow_ups"
 
     id = mapped_column(Integer, primary_key=True)
-    child_id = mapped_column(Integer, ForeignKey("children.id", ondelete="CASCADE"), index=True, nullable=False)
+    child_id = mapped_column(
+        Integer, ForeignKey("children.id", ondelete="CASCADE"), index=True, nullable=False
+    )
     teacher_id = mapped_column(Integer, ForeignKey("teachers.id"), nullable=True)
     audio_path = mapped_column(String(300), nullable=True)
     text = mapped_column(Text, nullable=True)

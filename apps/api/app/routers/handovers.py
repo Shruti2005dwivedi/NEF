@@ -11,19 +11,26 @@ from sqlalchemy.exc import IntegrityError
 from app.config import settings
 from app.models import Card, Centre, Child, Handover, Observation, utc_now
 from app.routers.common import Actor, Db, audit, child_for, handover_for, rows_for, serialize
-from app.schemas import Approval, Edits
+from app.schemas import Approval, Edits, HandoverOut, HandoverSummary
 from app.services.cards.renderer import render_card
 from app.services.provider_http import ProviderError
 from app.services.providers import asr_provider, backtranslator, extractor
 from app.services.taxonomy import TAXONOMY, load_data
 from app.services.validators.pipeline import process, validate_translation
 
-
 router = APIRouter(prefix="/handovers")
 AUDIO_TYPES = {"audio/webm", "audio/wav", "audio/x-wav", "audio/mpeg", "audio/mp4", "audio/ogg"}
 AUDIO_LIMIT = 5 * 1024 * 1024
-OBS_FIELDS = ("skill_id", "status", "evidence_quote", "confidence", "start_ms",
-              "end_ms", "source", "validator_notes")
+OBS_FIELDS = (
+    "skill_id",
+    "status",
+    "evidence_quote",
+    "confidence",
+    "start_ms",
+    "end_ms",
+    "source",
+    "validator_notes",
+)
 
 
 def audio_signature(content: bytes, audio_type: str) -> bool:
@@ -43,14 +50,31 @@ def audio_signature(content: bytes, audio_type: str) -> bool:
 def response_for(db, row, languages=("en", "mr")):
     observations = rows_for(db, row.id)
     card = db.scalar(select(Card).where(Card.handover_id == row.id))
-    return serialize(row, "id", "child_id", "status", "transcript", "created_at",
-                     "approved_at", "trace", "needs_rerecord", "teacher_edited") | {
+    return serialize(
+        row,
+        "id",
+        "child_id",
+        "status",
+        "transcript",
+        "created_at",
+        "approved_at",
+        "trace",
+        "needs_rerecord",
+        "teacher_edited",
+    ) | {
         "has_audio": bool(row.audio_path),
-        "sample": row.audio_filename if not row.audio_path and row.audio_filename in load_data("samples.json") else None,
+        "sample": row.audio_filename
+        if not row.audio_path and row.audio_filename in load_data("samples.json")
+        else None,
         "card_id": card.id if card else None,
         "observations": [serialize(obs, *OBS_FIELDS) for obs in observations],
-        "preview": render_card(db.get(Child, row.child_id), db.get(Centre, row.from_centre_id),
-                               row, observations, card.lang_pair if card else languages),
+        "preview": render_card(
+            db.get(Child, row.child_id),
+            db.get(Centre, row.from_centre_id),
+            row,
+            observations,
+            card.lang_pair if card else languages,
+        ),
     }
 
 
@@ -87,18 +111,24 @@ def require_consent(db, handover):
         raise HTTPException(409, "Guardian consent is required.")
 
 
-@router.get("")
+@router.get("", response_model=list[HandoverSummary])
 def list_handovers(actor: Actor, db: Db):
     query = select(Handover).where(Handover.from_centre_id == actor.centre_id)
-    return [serialize(row, "id", "child_id", "created_at", "status")
-            for row in db.scalars(query.order_by(Handover.created_at.desc()))]
+    return [
+        serialize(row, "id", "child_id", "created_at", "status")
+        for row in db.scalars(query.order_by(Handover.created_at.desc()))
+    ]
 
 
-@router.post("", status_code=201)
+@router.post("", status_code=201, response_model=HandoverOut)
 def create_handover(
-    actor: Actor, db: Db, child_id: int = Form(),
-    audio: UploadFile | None = None, text: str | None = Form(None),
-    sample: str | None = Form(None), hint: str = Form("en"),
+    actor: Actor,
+    db: Db,
+    child_id: int = Form(),
+    audio: UploadFile | None = None,
+    text: str | None = Form(None),
+    sample: str | None = Form(None),
+    hint: str = Form("en"),
     submission_key: str | None = Form(None, max_length=64),
 ):
     child = child_for(db, actor, child_id)
@@ -114,26 +144,35 @@ def create_handover(
                 raise HTTPException(409, "Submission key already belongs to another child.")
             return response_for(db, existing)
     path, filename, transcript = note_input(audio, text, sample, hint)
-    row = Handover(child_id=child.id, from_teacher_id=actor.id, from_centre_id=actor.centre_id,
-                   audio_path=path, audio_filename=filename, transcript=transcript,
-                   language_hint=hint, submission_key=key)
+    row = Handover(
+        child_id=child.id,
+        from_teacher_id=actor.id,
+        from_centre_id=actor.centre_id,
+        audio_path=path,
+        audio_filename=filename,
+        transcript=transcript,
+        language_hint=hint,
+        submission_key=key,
+    )
     db.add(row)
     try:
         db.flush()
         audit(db, actor.id, "handover_created", f"handover:{row.id}")
         db.commit()
-    except IntegrityError:
+    except IntegrityError as error:
         db.rollback()
         if path:
             Path(path).unlink(missing_ok=True)
-        existing = db.scalar(select(Handover).where(Handover.submission_key == key)) if key else None
+        existing = (
+            db.scalar(select(Handover).where(Handover.submission_key == key)) if key else None
+        )
         if existing and existing.child_id == child_id:
             return response_for(db, existing)
-        raise HTTPException(409, "Could not save the note.")
+        raise HTTPException(409, "Could not save the note.") from error
     return response_for(db, row)
 
 
-@router.get("/{handover_id}")
+@router.get("/{handover_id}", response_model=HandoverOut)
 def get_handover(handover_id: int, actor: Actor, db: Db):
     return response_for(db, handover_for(db, actor, handover_id))
 
@@ -147,14 +186,17 @@ def get_audio(handover_id: int, actor: Actor, db: Db):
     return FileResponse(row.audio_path, headers={"Cache-Control": "no-store"})
 
 
-@router.post("/{handover_id}/process")
+@router.post("/{handover_id}/process", response_model=HandoverOut)
 def process_handover(handover_id: int, actor: Actor, db: Db):
     row = handover_for(db, actor, handover_id)
     require_consent(db, row)
     if row.status != "draft":
         return response_for(db, row)
-    claim = db.execute(update(Handover).where(Handover.id == row.id, Handover.status == "draft")
-                       .values(status="processing"))
+    claim = db.execute(
+        update(Handover)
+        .where(Handover.id == row.id, Handover.status == "draft")
+        .values(status="processing")
+    )
     if claim.rowcount != 1:
         db.rollback()
         return response_for(db, row)
@@ -172,16 +214,26 @@ def process_handover(handover_id: int, actor: Actor, db: Db):
             audio=Path(row.audio_path).read_bytes() if row.audio_path else None,
             hint=row.language_hint or "auto",
         )
-        result = process(transcript, extractor(settings.llm),
-                         translator=backtranslator(settings.backtranslation), progress=progress)
+        result = process(
+            transcript,
+            extractor(settings.llm),
+            translator=backtranslator(settings.backtranslation),
+            progress=progress,
+        )
     except (ProviderError, httpx.HTTPError, KeyError, TypeError) as error:
         row.status = "draft"
         db.commit()
-        raise HTTPException(502, "Could not process the note with the configured provider.") from error
+        raise HTTPException(
+            502, "Could not process the note with the configured provider."
+        ) from error
     except ValueError as error:
         row.status = "draft"
         db.commit()
-        message = str(error) if type(error) is ValueError else "The provider returned an invalid structured response."
+        message = (
+            str(error)
+            if type(error) is ValueError
+            else "The provider returned an invalid structured response."
+        )
         raise HTTPException(422, message) from error
     except Exception:
         row.status = "draft"
@@ -202,7 +254,7 @@ def process_handover(handover_id: int, actor: Actor, db: Db):
     return response_for(db, row)
 
 
-@router.post("/{handover_id}/validate")
+@router.post("/{handover_id}/validate", response_model=HandoverOut)
 def validate_handover(handover_id: int, body: Approval, actor: Actor, db: Db):
     row = handover_for(db, actor, handover_id)
     require_consent(db, row)
@@ -218,12 +270,14 @@ def validate_handover(handover_id: int, body: Approval, actor: Actor, db: Db):
 
 def check_translation(observations, languages):
     try:
-        return validate_translation(observations, languages, backtranslator(settings.backtranslation))
+        return validate_translation(
+            observations, languages, backtranslator(settings.backtranslation)
+        )
     except (ProviderError, httpx.HTTPError, KeyError, TypeError, ValueError) as error:
         raise HTTPException(502, "Translation verification could not finish. Try again.") from error
 
 
-@router.patch("/{handover_id}/observations")
+@router.patch("/{handover_id}/observations", response_model=HandoverOut)
 def edit_observations(handover_id: int, body: Edits, actor: Actor, db: Db):
     row = handover_for(db, actor, handover_id)
     require_consent(db, row)
@@ -241,17 +295,26 @@ def edit_observations(handover_id: int, body: Edits, actor: Actor, db: Db):
             obs.source = "teacher"
             obs.validator_notes = [*obs.validator_notes, "Status confirmed by the teacher."]
     for skill_id in desired.keys() - existing.keys():
-        db.add(Observation(handover_id=row.id, skill_id=skill_id, status=desired[skill_id],
-                           source="teacher", validator_notes=["Added by the teacher."]))
-    row.teacher_edited = row.teacher_edited or desired != {key: obs.status for key, obs in existing.items()} or any(
-        obs.source == "teacher" for obs in existing.values()
+        db.add(
+            Observation(
+                handover_id=row.id,
+                skill_id=skill_id,
+                status=desired[skill_id],
+                source="teacher",
+                validator_notes=["Added by the teacher."],
+            )
+        )
+    row.teacher_edited = (
+        row.teacher_edited
+        or desired != {key: obs.status for key, obs in existing.items()}
+        or any(obs.source == "teacher" for obs in existing.values())
     )
     audit(db, actor.id, "observations_edited", f"handover:{row.id}")
     db.commit()
     return response_for(db, row)
 
 
-@router.post("/{handover_id}/approve")
+@router.post("/{handover_id}/approve", response_model=HandoverOut)
 def approve(handover_id: int, body: Approval, actor: Actor, db: Db):
     row = handover_for(db, actor, handover_id)
     require_consent(db, row)
@@ -271,9 +334,14 @@ def approve(handover_id: int, body: Approval, actor: Actor, db: Db):
         ]
         db.commit()
         raise HTTPException(409, {"message": "Translation mismatch", "flags": flags})
-    accepted = db.execute(update(Handover).where(
-        Handover.id == row.id, Handover.status == "needs_review",
-    ).values(status="approved", approved_at=utc_now()))
+    accepted = db.execute(
+        update(Handover)
+        .where(
+            Handover.id == row.id,
+            Handover.status == "needs_review",
+        )
+        .values(status="approved", approved_at=utc_now())
+    )
     if accepted.rowcount != 1:
         db.rollback()
         return response_for(db, row)
@@ -283,10 +351,15 @@ def approve(handover_id: int, body: Approval, actor: Actor, db: Db):
     return response_for(db, row)
 
 
-@router.post("/{handover_id}/rerecord")
+@router.post("/{handover_id}/rerecord", response_model=HandoverOut)
 def rerecord(
-    handover_id: int, actor: Actor, db: Db, audio: UploadFile | None = None,
-    text: str | None = Form(None), sample: str | None = Form(None), hint: str = Form("en"),
+    handover_id: int,
+    actor: Actor,
+    db: Db,
+    audio: UploadFile | None = None,
+    text: str | None = Form(None),
+    sample: str | None = Form(None),
+    hint: str = Form("en"),
 ):
     row = handover_for(db, actor, handover_id)
     require_consent(db, row)

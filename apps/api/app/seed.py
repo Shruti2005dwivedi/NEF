@@ -15,21 +15,47 @@ def seed(demo: bool = False) -> None:
     with Session(engine) as session:
         for entry in taxonomy:
             session.merge(Skill(**entry))
-        if demo and not session.scalar(select(Teacher).where(Teacher.email == "demo@shikshasetu.test")):
+        if demo and not session.scalar(
+            select(Teacher).where(Teacher.email == "demo@shikshasetu.test")
+        ):
             centre = Centre(name="Udaan Learning Centre", area="Hadapsar", city="Pune")
             receiving = Centre(name="Nayi Disha Learning Centre", area="Wakad", city="Pune")
             session.add_all((centre, receiving))
             session.flush()
-            session.add(Teacher(name="Asha", email="demo@shikshasetu.test", centre_id=centre.id,
-                                language_pref="en", password_hash=password_hash("learning-demo")))
-            session.add(Teacher(name="Kiran", email="receiver@shikshasetu.test",
-                                centre_id=receiving.id, language_pref="hi",
-                                password_hash=password_hash("learning-demo")))
-            for name, code, language in (("Meera", "MEERA001", "mr"), ("Aman", "AMAN0001", "hi"),
-                                         ("Tara", "TARA0001", "en")):
-                session.add(Child(first_name=name, pseudonym_code=code, age_band="5–7",
-                                  home_language=language, centre_id=centre.id,
-                                  consent_status="granted", consent_at=utc_now()))
+            session.add(
+                Teacher(
+                    name="Asha",
+                    email="demo@shikshasetu.test",
+                    centre_id=centre.id,
+                    language_pref="en",
+                    password_hash=password_hash("learning-demo"),
+                )
+            )
+            session.add(
+                Teacher(
+                    name="Kiran",
+                    email="receiver@shikshasetu.test",
+                    centre_id=receiving.id,
+                    language_pref="hi",
+                    password_hash=password_hash("learning-demo"),
+                )
+            )
+            for name, code, language in (
+                ("Meera", "MEERA001", "mr"),
+                ("Aman", "AMAN0001", "hi"),
+                ("Tara", "TARA0001", "en"),
+            ):
+                session.add(
+                    Child(
+                        first_name=name,
+                        pseudonym_code=code,
+                        age_band="5–7",
+                        home_language=language,
+                        centre_id=centre.id,
+                        consent_status="granted",
+                        consent_at=utc_now(),
+                    )
+                )
         session.commit()
 
 

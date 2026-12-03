@@ -30,26 +30,34 @@ def render_pdf(card, qr: str | None = None) -> bytes:
         return HTML(string=f"<meta charset=utf-8><style>{css}</style>{body}").write_pdf()
     except (ImportError, OSError):
         from reportlab.lib.pagesizes import A5
-        from reportlab.platypus import Paragraph, SimpleDocTemplate, Image
         from reportlab.lib.styles import ParagraphStyle
         from reportlab.pdfbase import pdfmetrics
         from reportlab.pdfbase.ttfonts import TTFont
+        from reportlab.platypus import Image, Paragraph, SimpleDocTemplate
 
         buffer = BytesIO()
         font = "Helvetica"
-        for path in (Path("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"),
-                     Path("C:/Windows/Fonts/Nirmala.ttf")):
+        for path in (
+            Path("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"),
+            Path("C:/Windows/Fonts/Nirmala.ttf"),
+        ):
             if path.is_file():
                 font = "Handover"
                 if font not in pdfmetrics.getRegisteredFontNames():
                     pdfmetrics.registerFont(TTFont(font, str(path), shapable=True))
                 break
-        title = ParagraphStyle("title", fontName=font, fontSize=23, leading=27, spaceAfter=12, shaping=True)
-        item = ParagraphStyle("item", fontName=font, fontSize=12, leading=16, spaceAfter=6, shaping=True)
-        flow = [Paragraph(escape(line), title if i == 0 else item)
-                for i, line in enumerate(content)]
+        title = ParagraphStyle(
+            "title", fontName=font, fontSize=23, leading=27, spaceAfter=12, shaping=True
+        )
+        item = ParagraphStyle(
+            "item", fontName=font, fontSize=12, leading=16, spaceAfter=6, shaping=True
+        )
+        flow = [
+            Paragraph(escape(line), title if i == 0 else item) for i, line in enumerate(content)
+        ]
         if qr:
             flow.append(Image(BytesIO(base64.b64decode(qr)), width=80, height=80))
-        SimpleDocTemplate(buffer, pagesize=A5, leftMargin=30, rightMargin=30,
-                          topMargin=32, bottomMargin=32).build(flow)
+        SimpleDocTemplate(
+            buffer, pagesize=A5, leftMargin=30, rightMargin=30, topMargin=32, bottomMargin=32
+        ).build(flow)
         return buffer.getvalue()

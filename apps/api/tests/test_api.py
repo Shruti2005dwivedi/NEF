@@ -1,6 +1,6 @@
+import wave
 from datetime import timedelta
 from io import BytesIO
-import wave
 
 import pytest
 from fastapi.testclient import TestClient
@@ -29,7 +29,10 @@ def test_handover_flow(api, languages):
     client, engine = api
     assert client.get("/children").status_code == 401
     email = "demo@shikshasetu.test"
-    assert client.post("/auth/login", json={"email": email, "password": "incorrect"}).status_code == 401
+    assert (
+        client.post("/auth/login", json={"email": email, "password": "incorrect"}).status_code
+        == 401
+    )
     login = client.post("/auth/login", json={"email": email, "password": "learning-demo"})
     headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
     child = client.get("/children", headers=headers).json()[0]
@@ -37,7 +40,9 @@ def test_handover_flow(api, languages):
     created = client.post("/handovers", data=form, headers=headers)
     assert created.status_code == 201
     path = f"/handovers/{created.json()['id']}"
-    assert client.post("/handovers", data=form, headers=headers).json()["id"] == created.json()["id"]
+    assert (
+        client.post("/handovers", data=form, headers=headers).json()["id"] == created.json()["id"]
+    )
     approval = {"languages": languages}
     assert client.post(path + "/approve", json=approval, headers=headers).status_code == 409
     reviewed = client.post(path + "/process", headers=headers).json()
@@ -53,7 +58,10 @@ def test_handover_flow(api, languages):
     assert "transcript" not in public
     assert client.get("/public/card/" + share["code"]).status_code == 200
     assert client.post(public_path + "/acknowledge").status_code == 200
-    assert client.post(public_path + "/followups", json={"text": "Tried the activity."}).status_code == 201
+    assert (
+        client.post(public_path + "/followups", json={"text": "Tried the activity."}).status_code
+        == 201
+    )
     pdf = client.get(card_path + "/pdf", headers=headers)
     assert pdf.status_code == 200
     assert pdf.content.startswith(b"%PDF")
@@ -71,26 +79,42 @@ def test_receiving_centre_and_audio_followup(api, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
 
     def headers_for(account):
-        token = client.post("/auth/login", json={
-            "email": f"{account}@shikshasetu.test", "password": "learning-demo",
-        }).json()["access_token"]
+        token = client.post(
+            "/auth/login",
+            json={
+                "email": f"{account}@shikshasetu.test",
+                "password": "learning-demo",
+            },
+        ).json()["access_token"]
         return {"Authorization": f"Bearer {token}"}
 
     sending = headers_for("demo")
     receiving = headers_for("receiver")
     child = client.get("/children", headers=sending).json()[0]
-    draft = client.post("/handovers", headers=sending, data={
-        "child_id": child["id"], "sample": "hindi.webm",
-    }).json()
+    draft = client.post(
+        "/handovers",
+        headers=sending,
+        data={
+            "child_id": child["id"],
+            "sample": "hindi.webm",
+        },
+    ).json()
     path = f"/handovers/{draft['id']}"
     assert client.post(path + "/process", headers=sending).status_code == 200
     card = client.post(path + "/approve", headers=sending, json={"languages": ["en", "hi"]}).json()
     share = client.post(f"/cards/{card['card_id']}/share", headers=sending, json={}).json()
     public = f"/public/card/{share['token']}"
     assert client.post(public + "/receive", headers=receiving).status_code == 403
-    assert client.post(public + "/receive", headers=receiving | {
-        "X-Child-Code": child["pseudonym_code"],
-    }).status_code == 200
+    assert (
+        client.post(
+            public + "/receive",
+            headers=receiving
+            | {
+                "X-Child-Code": child["pseudonym_code"],
+            },
+        ).status_code
+        == 200
+    )
     profile = f"/children/{child['id']}"
     assert client.get(profile, headers=sending).status_code == 404
     assert client.get(profile, headers=receiving).status_code == 200
@@ -98,14 +122,19 @@ def test_receiving_centre_and_audio_followup(api, tmp_path, monkeypatch):
     with wave.open(recording, "wb") as audio:
         audio.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
         audio.writeframes(b"\x00\x00" * 800)
-    note = client.post(public + "/followups/audio", files={
-        "audio": ("reply.wav", recording.getvalue(), "audio/wav"),
-    })
+    note = client.post(
+        public + "/followups/audio",
+        files={
+            "audio": ("reply.wav", recording.getvalue(), "audio/wav"),
+        },
+    )
     assert note.status_code == 201
     timeline = client.get(profile + "/timeline", headers=receiving).json()
-    assert timeline["handovers"][0]["from_centre_id"] != client.get(profile, headers=receiving).json()["centre_id"]
+    assert (
+        timeline["handovers"][0]["from_centre_id"]
+        != client.get(profile, headers=receiving).json()["centre_id"]
+    )
     followup = timeline["followups"][0]
     assert followup["has_audio"]
     result = client.get(f"{profile}/followups/{followup['id']}/audio", headers=receiving)
     assert result.content == recording.getvalue()
-

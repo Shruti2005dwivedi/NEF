@@ -4,9 +4,12 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import type { Language } from "../lib/api";
 
 type Context = {
-  lang: Language; setLang: (lang: Language) => void;
-  demo: boolean; setDemo: (value: boolean) => void;
-  dark: boolean; setDark: (value: boolean) => void;
+  lang: Language;
+  setLang: (lang: Language) => void;
+  demo: boolean;
+  setDemo: (value: boolean) => void;
+  dark: boolean;
+  setDark: (value: boolean) => void;
   toast: (message: string) => void;
 };
 const Settings = createContext<Context | null>(null);
@@ -42,10 +45,24 @@ export function Providers({ children }: { children: ReactNode }) {
   }, [message]);
 
   const toast = useCallback((value: string) => setMessage(value), []);
-  return <Settings.Provider value={{ lang, setLang: changeLang, demo, setDemo: changeDemo, dark, setDark: changeDark, toast }}>
-    {children}
-    <div className="toast-region" role="status" aria-live="polite">{message && <div className="toast">{message}</div>}</div>
-  </Settings.Provider>;
+  return (
+    <Settings.Provider
+      value={{
+        lang,
+        setLang: changeLang,
+        demo,
+        setDemo: changeDemo,
+        dark,
+        setDark: changeDark,
+        toast,
+      }}
+    >
+      {children}
+      <div className="toast-region" role="status" aria-live="polite">
+        {message && <div className="toast">{message}</div>}
+      </div>
+    </Settings.Provider>
+  );
 }
 
 export function useSettings() {
@@ -56,5 +73,5 @@ export function useSettings() {
 
 export function useCopy() {
   const { lang } = useSettings();
-  return (en: string, hi: string, mr: string) => ({ en, hi, mr }[lang]);
+  return (en: string, hi: string, mr: string) => ({ en, hi, mr })[lang];
 }

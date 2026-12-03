@@ -1,21 +1,30 @@
 import { openDB, type DBSchema } from "idb";
-import { api, getToken, post, type Child, type Handover, type Teacher } from "./api";
+import { API, api, getToken, post, type Child, type Handover, type Teacher } from "./api";
 
 export type QueuedNote = {
-  id: string; owner: number; childId: number; hint: string;
-  audio?: Blob; text?: string; sample?: string;
+  id: string;
+  owner: number;
+  childId: number;
+  hint: string;
+  audio?: Blob;
+  text?: string;
+  sample?: string;
 };
 
 interface OfflineDB extends DBSchema {
   notes: { key: string; value: QueuedNote; indexes: { owner: number } };
   roster: { key: number; value: Child[] };
+  session: { key: "active"; value: { api: string; token: string; owner: number } };
 }
 
 function db() {
-  return openDB<OfflineDB>("shiksha-offline", 1, {
-    upgrade(database) {
-      database.createObjectStore("notes", { keyPath: "id" }).createIndex("owner", "owner");
-      database.createObjectStore("roster");
+  return openDB<OfflineDB>("shiksha-offline", 2, {
+    upgrade(database, oldVersion) {
+      if (oldVersion < 1) {
+        database.createObjectStore("notes", { keyPath: "id" }).createIndex("owner", "owner");
+        database.createObjectStore("roster");
+      }
+      database.createObjectStore("session");
     },
   });
 }
@@ -36,12 +45,47 @@ export async function cacheRoster(owner: number, children: Child[]) {
 }
 
 export async function cachedRoster(owner: number) {
-  return await (await db()).get("roster", owner) ?? [];
+  return (await (await db()).get("roster", owner)) ?? [];
+}
+
+export async function removeChildFromDevice(childId: number) {
+  const owner = principal();
+  const database = await db();
+  const transaction = database.transaction(["notes", "roster"], "readwrite");
+  const notes = await transaction.objectStore("notes").index("owner").getAll(owner);
+  for (const note of notes.filter((item) => item.childId === childId)) {
+    await transaction.objectStore("notes").delete(note.id);
+  }
+  const roster = transaction.objectStore("roster");
+  const children = (await roster.get(owner)) ?? [];
+  await roster.put(
+    children.filter((child) => child.id !== childId),
+    owner,
+  );
+  await transaction.done;
+  window.dispatchEvent(new Event("shiksha-queue"));
 }
 
 export async function queueNote(note: QueuedNote) {
   await (await db()).put("notes", note);
   window.dispatchEvent(new Event("shiksha-queue"));
+}
+
+export async function syncSession() {
+  const database = await db();
+  const token = getToken();
+  const owner = principal();
+  if (token && owner) await database.put("session", { api: API, token, owner }, "active");
+  else await database.delete("session", "active");
+}
+
+export async function requestBackgroundSync() {
+  if (!("serviceWorker" in navigator)) return;
+  await syncSession();
+  const registration = (await navigator.serviceWorker.getRegistration()) as
+    | (ServiceWorkerRegistration & { sync?: { register: (tag: string) => Promise<void> } })
+    | undefined;
+  await registration?.sync?.register("shiksha-handovers");
 }
 
 export async function queuedNotes() {
@@ -68,8 +112,11 @@ export async function finishNote(note: QueuedNote) {
   await (await db()).delete("notes", note.id);
   window.dispatchEvent(new Event("shiksha-queue"));
   if (result.status === "draft") {
-    try { return await api<Handover>(`/handovers/${result.id}/process`, post()); }
-    catch { return result; }
+    try {
+      return await api<Handover>(`/handovers/${result.id}/process`, post());
+    } catch {
+      return result;
+    }
   }
   return result;
 }
@@ -90,6 +137,8 @@ export function syncQueue() {
         // Preserve this note and continue with other independent submissions.
       }
     }
-  })().finally(() => { syncing = null; });
+  })().finally(() => {
+    syncing = null;
+  });
   return syncing;
 }

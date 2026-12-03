@@ -51,9 +51,11 @@ def validate_translation(observations, languages, translator) -> list[dict]:
             line = f"{STATUS_LABELS[row.status][language]} · {label}"
             inputs.append((row, line, language))
     translated = translator.statuses([(line, language) for _, line, language in inputs])
-    return [{"skill_id": row.skill_id, "language": language}
-            for (row, line, language), status in zip(inputs, translated, strict=True)
-            if status != row.status or has_banned_terms(line)]
+    return [
+        {"skill_id": row.skill_id, "language": language}
+        for (row, line, language), status in zip(inputs, translated, strict=True)
+        if status != row.status or has_banned_terms(line)
+    ]
 
 
 def audio_alignment(transcript: Transcript):
@@ -68,8 +70,11 @@ def audio_alignment(transcript: Transcript):
                 content = content.strip(punctuation)
             if not content:
                 continue
-            match = re.search(r"(?<!\w)" + re.escape(content) + r"(?!\w)",
-                              transcript.text[cursor:], flags=re.IGNORECASE)
+            match = re.search(
+                r"(?<!\w)" + re.escape(content) + r"(?!\w)",
+                transcript.text[cursor:],
+                flags=re.IGNORECASE,
+            )
             if match:
                 start, end = cursor + match.start(), cursor + match.end()
                 yield start, end, word
@@ -77,10 +82,15 @@ def audio_alignment(transcript: Transcript):
 
 
 def process(
-    transcript: Transcript, extractor: Extractor, languages=("en", "mr"), translator=None,
+    transcript: Transcript,
+    extractor: Extractor,
+    languages=("en", "mr"),
+    translator=None,
     progress: Callable[[list[dict]], None] | None = None,
 ) -> Result:
-    rerecord = not transcript.text.strip() or (transcript.confidence is not None and transcript.confidence < 0.65)
+    rerecord = not transcript.text.strip() or (
+        transcript.confidence is not None and transcript.confidence < 0.65
+    )
     trace = [{"step": "asr", "result": transcript.model_dump(), "passed": not rerecord}]
     if progress:
         progress(trace)
@@ -103,7 +113,9 @@ def process(
             surrounding += re.split(r"[.?!।]", transcript.text[end:], maxsplit=1)[0]
         status = require_positive_cue(candidate.status, quote)
         notes = []
-        trace.append({"step": "positive_cue", "skill_id": skill_id, "passed": status == candidate.status})
+        trace.append(
+            {"step": "positive_cue", "skill_id": skill_id, "passed": status == candidate.status}
+        )
         if status != candidate.status:
             notes.append("Positive evidence cue missing or inconsistent.")
         blocked = negated(surrounding)
@@ -118,18 +130,27 @@ def process(
             continue
         aligned = [word for left, right, word in timings if left < end and right > start]
         row = Observation(
-            skill_id=skill_id, status=status, evidence_quote=quote, confidence=candidate.confidence,
+            skill_id=skill_id,
+            status=status,
+            evidence_quote=quote,
+            confidence=candidate.confidence,
             start_ms=min(word.start_ms for word in aligned) if aligned else None,
-            end_ms=max(word.end_ms for word in aligned) if aligned else None, validator_notes=notes,
+            end_ms=max(word.end_ms for word in aligned) if aligned else None,
+            validator_notes=notes,
         )
         earlier = observations.get(skill_id)
         if earlier is None or status == "not_assessed":
             observations[skill_id] = row
     if progress:
         progress(trace)
-    flags = validate_translation(list(observations.values()), languages, translator or MockBacktranslation())
+    flags = validate_translation(
+        list(observations.values()), languages, translator or MockBacktranslation()
+    )
     trace.append({"step": "backtranslation", "passed": not flags, "flags": flags})
     return Result(
-        transcript=transcript, observations=list(observations.values()), trace=trace,
-        needs_rerecord=rerecord, approval_blocked=rerecord or bool(flags),
+        transcript=transcript,
+        observations=list(observations.values()),
+        trace=trace,
+        needs_rerecord=rerecord,
+        approval_blocked=rerecord or bool(flags),
     )

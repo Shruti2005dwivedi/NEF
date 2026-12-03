@@ -4,7 +4,14 @@ import { useCallback, useRef, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FileAudio, Mic, Pencil } from "lucide-react";
 import { api, type Child } from "../lib/api";
-import { cachedRoster, cacheRoster, finishNote, principal, queueNote } from "../lib/queue";
+import {
+  cachedRoster,
+  cacheRoster,
+  finishNote,
+  principal,
+  queueNote,
+  requestBackgroundSync,
+} from "../lib/queue";
 import { useLoad } from "../lib/use-load";
 import { useCopy, useSettings } from "./providers";
 import { Loading, Problem, SignInRequired } from "./states";
@@ -54,9 +61,15 @@ export function NewNote() {
     setBusy(true);
     try {
       submissionKey.current ||= crypto.randomUUID();
-      const note = { id: submissionKey.current, owner: principal(), childId: Number(childId), hint,
-        sample: sample || undefined, audio: !sample && mode === "audio" ? audio : undefined,
-        text: !sample && mode === "text" ? text.trim() : undefined };
+      const note = {
+        id: submissionKey.current,
+        owner: principal(),
+        childId: Number(childId),
+        hint,
+        sample: sample || undefined,
+        audio: !sample && mode === "audio" ? audio : undefined,
+        text: !sample && mode === "text" ? text.trim() : undefined,
+      };
       await queueNote(note);
       if (navigator.onLine) {
         try {
@@ -67,59 +80,149 @@ export function NewNote() {
           if (navigator.onLine) throw reason;
         }
       }
-      toast(copy("Note saved on this device. It will sync when online.", "नोट इस डिवाइस पर सहेजा गया। ऑनलाइन होने पर सिंक होगा।", "नोंद या उपकरणावर जतन झाली. ऑनलाइन झाल्यावर सिंक होईल."));
-      router.push("/dashboard");
-    } catch (reason) { setError((reason as Error).message); }
-    finally { setBusy(false); }
+      void requestBackgroundSync().catch(() => undefined);
+      toast(
+        copy(
+          "Note saved on this device. It will sync when online.",
+          "नोट इस डिवाइस पर सहेजा गया। ऑनलाइन होने पर सिंक होगा।",
+          "नोंद या उपकरणावर जतन झाली. ऑनलाइन झाल्यावर सिंक होईल.",
+        ),
+      );
+      window.location.assign("/dashboard");
+    } catch (reason) {
+      setError((reason as Error).message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (loading) return <Loading />;
-  if (!principal()) return <div className="page"><SignInRequired /></div>;
-  if (loadError) return <div className="page"><Problem message={loadError} retry={retry} /></div>;
+  if (!principal())
+    return (
+      <div className="page">
+        <SignInRequired />
+      </div>
+    );
+  if (loadError)
+    return (
+      <div className="page">
+        <Problem message={loadError} retry={retry} />
+      </div>
+    );
   const children = data?.filter((child) => child.consent_status === "granted") ?? [];
   const validChild = children.some((child) => String(child.id) === childId);
-  return <div className="page narrow stack">
-    <h1>{copy("New handover", "नया कार्ड", "नवीन हस्तांतरण")}</h1>
-    <QueueStatus />
-    <p className="muted">{copy("Say what the child does alone, what they do with help, and what you haven’t tried yet.",
-      "बताएँ कि बच्चा अपने आप क्या करता है, किसमें मदद चाहिए और आपने अभी क्या नहीं आज़माया है।",
-      "मूल स्वतः काय करते, कशासाठी मदत लागते आणि काय अजून करून पाहिले नाही ते सांगा.")}</p>
-    <form className="panel stack" onSubmit={submit}>
-      <div className="two">
-        <label>{copy("Child with guardian consent", "अभिभावक की अनुमति वाला बच्चा", "पालकांची संमती असलेले मूल")}
-          <select required value={childId} onChange={(event) => setChildId(event.target.value)}>
-            <option value="">{copy("Choose child", "बच्चा चुनें", "मूल निवडा")}</option>
-            {children.map((child) => <option key={child.id} value={child.id}>{child.first_name}</option>)}
-          </select>
-        </label>
-        <label>{copy("Note language", "नोट की भाषा", "नोंदीची भाषा")}
-          <select value={hint} onChange={(event) => setHint(event.target.value)}>
-            <option value="auto">{copy("Detect automatically", "अपने आप पहचानें", "आपोआप ओळखा")}</option>
-            <option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option>
-            <option value="mixed">{copy("Mixed language", "मिश्रित भाषा", "मिश्र भाषा")}</option>
-          </select>
-        </label>
-      </div>
-      <div className="row">
-        <Button type="button" variant={mode === "audio" && !sample ? "primary" : "secondary"} onClick={() => { setMode("audio"); setSample(""); }}>
-          <Mic size={17} />{copy("Voice note", "वॉइस नोट", "ध्वनी नोंद")}</Button>
-        <Button type="button" variant={mode === "text" && !sample ? "primary" : "secondary"} onClick={() => { setMode("text"); setSample(""); }}>
-          <Pencil size={16} />{copy("Type instead", "लिखें", "टाइप करा")}</Button>
-      </div>
-      {sample ? <p className="notice">{copy("Selected sample", "चुना गया नमूना", "निवडलेला नमुना")} · {SAMPLES.find((item) => item.file === sample)?.[lang]}</p>
-        : mode === "audio" ? <VoiceRecorder audio={audio} onChange={setAudio} maxSeconds={90} />
-          : <label>{copy("Teacher note", "शिक्षक का नोट", "शिक्षकांची नोंद")}
-            <textarea value={text} maxLength={6000} onChange={(event) => setText(event.target.value)} /></label>}
-      {demo && <div className="stack">
-        <h3>{copy("Use sample voice note", "नमूना वॉइस नोट इस्तेमाल करें", "नमुना ध्वनी नोंद वापरा")}</h3>
-        <div className="row">{SAMPLES.map((item) => <Button key={item.file} type="button" aria-pressed={sample === item.file}
-          variant={sample === item.file ? "primary" : "secondary"} onClick={() => setSample(item.file)}>
-          <FileAudio size={17} />{item[lang]}</Button>)}</div>
-      </div>}
-      {error && <Problem message={error} />}
-      <Button disabled={busy || !validChild || !(sample || (mode === "audio" ? audio : text.trim()))}>
-        {busy ? copy("Saving note…", "नोट सहेजा जा रहा है…", "नोंद जतन होत आहे…")
-          : copy("Save and review", "सहेजें और जाँचें", "जतन करा आणि तपासा")}</Button>
-    </form>
-  </div>;
+  return (
+    <div className="page narrow stack">
+      <h1>{copy("New handover", "नया कार्ड", "नवीन हस्तांतरण")}</h1>
+      <QueueStatus />
+      <p className="muted">
+        {copy(
+          "Say what the child does alone, what they do with help, and what you haven’t tried yet.",
+          "बताएँ कि बच्चा अपने आप क्या करता है, किसमें मदद चाहिए और आपने अभी क्या नहीं आज़माया है।",
+          "मूल स्वतः काय करते, कशासाठी मदत लागते आणि काय अजून करून पाहिले नाही ते सांगा.",
+        )}
+      </p>
+      <form className="panel stack" onSubmit={submit}>
+        <div className="two">
+          <label>
+            {copy(
+              "Child with guardian consent",
+              "अभिभावक की अनुमति वाला बच्चा",
+              "पालकांची संमती असलेले मूल",
+            )}
+            <select required value={childId} onChange={(event) => setChildId(event.target.value)}>
+              <option value="">{copy("Choose child", "बच्चा चुनें", "मूल निवडा")}</option>
+              {children.map((child) => (
+                <option key={child.id} value={child.id}>
+                  {child.first_name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {copy("Note language", "नोट की भाषा", "नोंदीची भाषा")}
+            <select value={hint} onChange={(event) => setHint(event.target.value)}>
+              <option value="auto">
+                {copy("Detect automatically", "अपने आप पहचानें", "आपोआप ओळखा")}
+              </option>
+              <option value="mr">मराठी</option>
+              <option value="hi">हिंदी</option>
+              <option value="en">English</option>
+              <option value="mixed">{copy("Mixed language", "मिश्रित भाषा", "मिश्र भाषा")}</option>
+            </select>
+          </label>
+        </div>
+        <div className="row">
+          <Button
+            type="button"
+            variant={mode === "audio" && !sample ? "primary" : "secondary"}
+            onClick={() => {
+              setMode("audio");
+              setSample("");
+            }}
+          >
+            <Mic size={17} />
+            {copy("Voice note", "वॉइस नोट", "ध्वनी नोंद")}
+          </Button>
+          <Button
+            type="button"
+            variant={mode === "text" && !sample ? "primary" : "secondary"}
+            onClick={() => {
+              setMode("text");
+              setSample("");
+            }}
+          >
+            <Pencil size={16} />
+            {copy("Type instead", "लिखें", "टाइप करा")}
+          </Button>
+        </div>
+        {sample ? (
+          <p className="notice">
+            {copy("Selected sample", "चुना गया नमूना", "निवडलेला नमुना")} ·{" "}
+            {SAMPLES.find((item) => item.file === sample)?.[lang]}
+          </p>
+        ) : mode === "audio" ? (
+          <VoiceRecorder audio={audio} onChange={setAudio} maxSeconds={90} />
+        ) : (
+          <label>
+            {copy("Teacher note", "शिक्षक का नोट", "शिक्षकांची नोंद")}
+            <textarea
+              value={text}
+              maxLength={6000}
+              onChange={(event) => setText(event.target.value)}
+            />
+          </label>
+        )}
+        {demo && (
+          <div className="stack">
+            <h3>
+              {copy("Use sample voice note", "नमूना वॉइस नोट इस्तेमाल करें", "नमुना ध्वनी नोंद वापरा")}
+            </h3>
+            <div className="row">
+              {SAMPLES.map((item) => (
+                <Button
+                  key={item.file}
+                  type="button"
+                  aria-pressed={sample === item.file}
+                  variant={sample === item.file ? "primary" : "secondary"}
+                  onClick={() => setSample(item.file)}
+                >
+                  <FileAudio size={17} />
+                  {item[lang]}
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
+        {error && <Problem message={error} />}
+        <Button
+          disabled={busy || !validChild || !(sample || (mode === "audio" ? audio : text.trim()))}
+        >
+          {busy
+            ? copy("Saving note…", "नोट सहेजा जा रहा है…", "नोंद जतन होत आहे…")
+            : copy("Save and review", "सहेजें और जाँचें", "जतन करा आणि तपासा")}
+        </Button>
+      </form>
+    </div>
+  );
 }

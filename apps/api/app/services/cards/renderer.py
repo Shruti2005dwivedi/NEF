@@ -15,18 +15,27 @@ def render_card(child, centre, handover, observations, languages):
                 "status": status,
                 "label": {language: titles[language] for language in languages},
                 "skills": [
-                    {"skill_id": skill_id, "label": {
-                        language: TAXONOMY[skill_id]["labels"][language] for language in languages
-                    }}
-                    for skill_id, recorded in statuses.items() if recorded == status
+                    {
+                        "skill_id": skill_id,
+                        "label": {
+                            language: TAXONOMY[skill_id]["labels"][language]
+                            for language in languages
+                        },
+                    }
+                    for skill_id, recorded in statuses.items()
+                    if recorded == status
                 ],
             }
             for status, titles in STATUS_LABELS.items()
         ],
         "probes": [
-            {"skill_id": skill_id, "activity": {
-                language: TAXONOMY[skill_id]["probe_activity"][language] for language in languages
-            }}
+            {
+                "skill_id": skill_id,
+                "activity": {
+                    language: TAXONOMY[skill_id]["probe_activity"][language]
+                    for language in languages
+                },
+            }
             for skill_id in suggest_probes(statuses)
         ],
         "footer": {

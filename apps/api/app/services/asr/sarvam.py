@@ -9,7 +9,6 @@ import httpx
 from app.services.asr.base import Transcript, Word
 from app.services.provider_http import ProviderError, provider_json, require_key
 
-
 SAMPLE_RATE = 16000
 CHUNK_SECONDS = 28
 CHUNK_BYTES = SAMPLE_RATE * 2 * CHUNK_SECONDS
@@ -18,10 +17,31 @@ CHUNK_BYTES = SAMPLE_RATE * 2 * CHUNK_SECONDS
 def decode_chunks(audio: bytes) -> list[bytes]:
     try:
         decoded = subprocess.run(
-            ["ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "pipe",
-             "-i", "pipe:0", "-map", "0:a:0", "-ac", "1", "-ar", str(SAMPLE_RATE),
-             "-t", "91", "-f", "s16le", "pipe:1"],
-            input=audio, capture_output=True, timeout=12, check=True,
+            [
+                "ffmpeg",
+                "-nostdin",
+                "-v",
+                "error",
+                "-protocol_whitelist",
+                "pipe",
+                "-i",
+                "pipe:0",
+                "-map",
+                "0:a:0",
+                "-ac",
+                "1",
+                "-ar",
+                str(SAMPLE_RATE),
+                "-t",
+                "91",
+                "-f",
+                "s16le",
+                "pipe:1",
+            ],
+            input=audio,
+            capture_output=True,
+            timeout=12,
+            check=True,
         ).stdout
     except FileNotFoundError as error:
         raise ProviderError("FFmpeg is required for Sarvam audio processing.") from error
@@ -34,7 +54,7 @@ def decode_chunks(audio: bytes) -> list[bytes]:
         wav = BytesIO()
         with wave.open(wav, "wb") as handle:
             handle.setparams((1, 2, SAMPLE_RATE, 0, "NONE", "not compressed"))
-            handle.writeframes(decoded[offset:offset + CHUNK_BYTES])
+            handle.writeframes(decoded[offset : offset + CHUNK_BYTES])
         files.append(wav.getvalue())
     return files
 
@@ -55,14 +75,21 @@ class Sarvam:
         def request(chunk: bytes):
             data = {"model": self.model, "language_code": language}
             if self.model.startswith("saaras:v4"):
-                data |= {"timestamp_granularity": "word", "mode": "codemix" if hint == "mixed" else "transcribe"}
+                data |= {
+                    "timestamp_granularity": "word",
+                    "mode": "codemix" if hint == "mixed" else "transcribe",
+                }
             else:
                 data["with_timestamps"] = "true"
-            return provider_json(httpx.post(
-                "https://api.sarvam.ai/speech-to-text",
-                headers={"api-subscription-key": self.key}, data=data,
-                files={"file": ("recording.wav", chunk, "audio/wav")}, timeout=20,
-            ))
+            return provider_json(
+                httpx.post(
+                    "https://api.sarvam.ai/speech-to-text",
+                    headers={"api-subscription-key": self.key},
+                    data=data,
+                    files={"file": ("recording.wav", chunk, "audio/wav")},
+                    timeout=20,
+                )
+            )
 
         with ThreadPoolExecutor(max_workers=min(4, len(chunks))) as pool:
             responses = list(pool.map(request, chunks))
@@ -79,17 +106,38 @@ class Sarvam:
                 end = span.get("end") if "end" in span else span.get("end_time")
                 label = span.get("word") or span.get("text")
                 if label and isinstance(start, (float, int)) and isinstance(end, (float, int)):
-                    words.append(Word(text=label, start_ms=round((offset + start) * 1000),
-                                      end_ms=round((offset + end) * 1000)))
+                    words.append(
+                        Word(
+                            text=label,
+                            start_ms=round((offset + start) * 1000),
+                            end_ms=round((offset + end) * 1000),
+                        )
+                    )
             timing = payload.get("timestamps") or {}
-            for label, start, end in zip(timing.get("words", []), timing.get("start_time_seconds", []),
-                                         timing.get("end_time_seconds", [])):
-                segments.append(Word(text=label, start_ms=round((offset + start) * 1000),
-                                     end_ms=round((offset + end) * 1000)))
+            for label, start, end in zip(
+                timing.get("words", []),
+                timing.get("start_time_seconds", []),
+                timing.get("end_time_seconds", []),
+                strict=True,
+            ):
+                segments.append(
+                    Word(
+                        text=label,
+                        start_ms=round((offset + start) * 1000),
+                        end_ms=round((offset + end) * 1000),
+                    )
+                )
             confidence = payload.get("confidence")
-            if isinstance(confidence, (float, int)) and math.isfinite(confidence) and 0 <= confidence <= 1:
+            if (
+                isinstance(confidence, (float, int))
+                and math.isfinite(confidence)
+                and 0 <= confidence <= 1
+            ):
                 confidences.append(confidence)
         return Transcript(
-            text=" ".join(filter(None, texts)), language=("mixed" if len(detected) > 1 else next(iter(detected), hint)),
-            confidence=min(confidences) if confidences else None, words=words, segments=segments,
+            text=" ".join(filter(None, texts)),
+            language=("mixed" if len(detected) > 1 else next(iter(detected), hint)),
+            confidence=min(confidences) if confidences else None,
+            words=words,
+            segments=segments,
         )

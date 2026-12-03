@@ -6,8 +6,14 @@ import { useCopy } from "./providers";
 import { Problem } from "./states";
 import { Button } from "./ui/button";
 
-export function VoiceRecorder({ maxSeconds, audio, onChange }: {
-  maxSeconds: number; audio: Blob | undefined; onChange: (audio?: Blob) => void;
+export function VoiceRecorder({
+  maxSeconds,
+  audio,
+  onChange,
+}: {
+  maxSeconds: number;
+  audio: Blob | undefined;
+  onChange: (audio?: Blob) => void;
 }) {
   const copy = useCopy();
   const recorder = useRef<MediaRecorder>();
@@ -35,7 +41,10 @@ export function VoiceRecorder({ maxSeconds, audio, onChange }: {
   }, []);
 
   useEffect(() => {
-    if (!audio) { setUrl(""); return; }
+    if (!audio) {
+      setUrl("");
+      return;
+    }
     const objectUrl = URL.createObjectURL(audio);
     setUrl(objectUrl);
     return () => URL.revokeObjectURL(objectUrl);
@@ -57,10 +66,19 @@ export function VoiceRecorder({ maxSeconds, audio, onChange }: {
     let stream: MediaStream | undefined;
     try {
       if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-        throw new Error(copy("Recording is unavailable here. You can type the note.", "यहाँ रिकॉर्डिंग उपलब्ध नहीं है। आप नोट लिख सकते हैं।", "इथे ध्वनिमुद्रण उपलब्ध नाही. तुम्ही नोंद टाइप करू शकता."));
+        throw new Error(
+          copy(
+            "Recording is unavailable here. You can type the note.",
+            "यहाँ रिकॉर्डिंग उपलब्ध नहीं है। आप नोट लिख सकते हैं।",
+            "इथे ध्वनिमुद्रण उपलब्ध नाही. तुम्ही नोंद टाइप करू शकता.",
+          ),
+        );
       }
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (!active.current) { stream.getTracks().forEach((track) => track.stop()); return; }
+      if (!active.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       const media = new MediaRecorder(stream);
       const chunks: Blob[] = [];
       const audioContext = new AudioContext();
@@ -80,14 +98,17 @@ export function VoiceRecorder({ maxSeconds, audio, onChange }: {
         brush.strokeStyle = getComputedStyle(target).color;
         const recording = media.state === "recording";
         samples.forEach((sample, index) => {
-          const x = index / (samples.length - 1) * target.width;
-          const y = (recording ? sample : 128) / 256 * target.height;
-          if (index === 0) brush.moveTo(x, y); else brush.lineTo(x, y);
+          const x = (index / (samples.length - 1)) * target.width;
+          const y = ((recording ? sample : 128) / 256) * target.height;
+          if (index === 0) brush.moveTo(x, y);
+          else brush.lineTo(x, y);
         });
         brush.stroke();
         animation.current = requestAnimationFrame(draw);
       };
-      media.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
+      media.ondataavailable = (event) => {
+        if (event.data.size) chunks.push(event.data);
+      };
       media.onstop = () => {
         media.stream.getTracks().forEach((track) => track.stop());
         cancelAnimationFrame(animation.current);
@@ -95,7 +116,14 @@ export function VoiceRecorder({ maxSeconds, audio, onChange }: {
         if (!active.current) return;
         const blob = new Blob(chunks, { type: media.mimeType });
         setMode("idle");
-        if (blob.size > 5 * 1024 * 1024) setError(copy("This recording is over 5 MB.", "यह रिकॉर्डिंग 5 MB से बड़ी है।", "हे ध्वनिमुद्रण ५ MB पेक्षा मोठे आहे."));
+        if (blob.size > 5 * 1024 * 1024)
+          setError(
+            copy(
+              "This recording is over 5 MB.",
+              "यह रिकॉर्डिंग 5 MB से बड़ी है।",
+              "हे ध्वनिमुद्रण ५ MB पेक्षा मोठे आहे.",
+            ),
+          );
         else if (blob.size) onChange(blob);
       };
       recorder.current = media;
@@ -126,23 +154,55 @@ export function VoiceRecorder({ maxSeconds, audio, onChange }: {
     }
   }
 
-  return <div className="stack recorder">
-    <canvas aria-hidden="true" ref={canvas} width={440} height={58} className="waveform" />
-    <div className="timer" aria-label={copy("Elapsed time", "बीता समय", "झालेला वेळ")}>
-      {String(Math.floor(seconds / 60)).padStart(2, "0")}:{String(seconds % 60).padStart(2, "0")}
+  return (
+    <div className="stack recorder">
+      <canvas aria-hidden="true" ref={canvas} width={440} height={58} className="waveform" />
+      <div className="timer" aria-label={copy("Elapsed time", "बीता समय", "झालेला वेळ")}>
+        {String(Math.floor(seconds / 60)).padStart(2, "0")}:{String(seconds % 60).padStart(2, "0")}
+      </div>
+      {url && (
+        <audio
+          controls
+          src={url}
+          aria-label={copy("Recording playback", "रिकॉर्डिंग सुनें", "ध्वनिमुद्रण ऐका")}
+        />
+      )}
+      <div className="row justify-center">
+        {mode === "idle" && !audio && (
+          <Button type="button" className="mic-button" disabled={starting} onClick={start}>
+            <Mic size={24} />
+            {copy("Record note", "नोट रिकॉर्ड करें", "ध्वनिमुद्रण करा")}
+          </Button>
+        )}
+        {mode !== "idle" && (
+          <>
+            <Button type="button" variant="secondary" onClick={pauseOrResume}>
+              {mode === "recording" ? <Pause size={18} /> : <Play size={18} />}
+              {mode === "recording"
+                ? copy("Pause", "रोकें", "थांबवा")
+                : copy("Resume", "जारी रखें", "पुन्हा सुरू करा")}
+            </Button>
+            <Button type="button" onClick={() => recorder.current?.stop()}>
+              <Square size={16} />
+              {copy("Stop", "बंद करें", "पूर्ण करा")}
+            </Button>
+          </>
+        )}
+        {audio && (
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => {
+              onChange();
+              setSeconds(0);
+            }}
+          >
+            <RotateCcw size={17} />
+            {copy("Redo", "फिर रिकॉर्ड करें", "पुन्हा करा")}
+          </Button>
+        )}
+      </div>
+      {error && <Problem message={error} />}
     </div>
-    {url && <audio controls src={url} aria-label={copy("Recording playback", "रिकॉर्डिंग सुनें", "ध्वनिमुद्रण ऐका")} />}
-    <div className="row justify-center">
-      {mode === "idle" && !audio && <Button type="button" className="mic-button" disabled={starting} onClick={start}>
-        <Mic size={24} />{copy("Record note", "नोट रिकॉर्ड करें", "ध्वनिमुद्रण करा")}</Button>}
-      {mode !== "idle" && <>
-        <Button type="button" variant="secondary" onClick={pauseOrResume}>{mode === "recording" ? <Pause size={18} /> : <Play size={18} />}
-          {mode === "recording" ? copy("Pause", "रोकें", "थांबवा") : copy("Resume", "जारी रखें", "पुन्हा सुरू करा")}</Button>
-        <Button type="button" onClick={() => recorder.current?.stop()}><Square size={16} />{copy("Stop", "बंद करें", "पूर्ण करा")}</Button>
-      </>}
-      {audio && <Button type="button" variant="secondary" onClick={() => { onChange(); setSeconds(0); }}>
-        <RotateCcw size={17} />{copy("Redo", "फिर रिकॉर्ड करें", "पुन्हा करा")}</Button>}
-    </div>
-    {error && <Problem message={error} />}
-  </div>;
+  );
 }

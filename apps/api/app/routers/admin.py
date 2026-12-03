@@ -12,7 +12,6 @@ from app.routers.common import Actor, Db
 from app.services.synthetic_baseline import summarize_synthetic
 from app.services.taxonomy import load_data
 
-
 router = APIRouter(prefix="/admin")
 
 
@@ -38,9 +37,12 @@ def stats(actor: Actor, db: Db):
             if not entry["passed"]:
                 catches[entry["step"]] += 1
     return {
-        "handovers": len(handovers), "approval_rate": len(approved) / len(handovers) if handovers else 0,
+        "handovers": len(handovers),
+        "approval_rate": len(approved) / len(handovers) if handovers else 0,
         "median_approval_minutes": median(minutes) if minutes else None,
-        "languages": dict(Counter(row.language_detected for row in handovers if row.language_detected)),
+        "languages": dict(
+            Counter(row.language_detected for row in handovers if row.language_detected)
+        ),
         "validator_catches": dict(catches),
     }
 

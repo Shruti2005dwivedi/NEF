@@ -9,9 +9,16 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
-  { asChild = false, variant = "primary", className, ...props }, ref,
+  { asChild = false, variant = "primary", className, ...props },
+  ref,
 ) {
   const Component = asChild ? Slot : "button";
-  return <Component data-variant={variant} className={twMerge(clsx("button", className))}
-    ref={ref} {...props} />;
+  return (
+    <Component
+      data-variant={variant}
+      className={twMerge(clsx("button", className))}
+      ref={ref}
+      {...props}
+    />
+  );
 });

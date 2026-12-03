@@ -26,7 +26,9 @@ def structured_schema(schema):
     """Provider grammars accept types and object shape. Pydantic enforces bounds."""
     unsupported = {"minimum", "maximum", "minLength", "maxLength", "maxItems", "minItems", "title"}
     if isinstance(schema, dict):
-        return {key: structured_schema(value) for key, value in schema.items() if key not in unsupported}
+        return {
+            key: structured_schema(value) for key, value in schema.items() if key not in unsupported
+        }
     if isinstance(schema, list):
         return [structured_schema(value) for value in schema]
     return schema
@@ -37,12 +39,20 @@ class LLMExtractor:
         self.provider = provider
 
     def extract(self, transcript: str) -> Extraction:
-        payload = json.dumps({
-            "transcript": transcript, "taxonomy": {key: item["labels"] for key, item in TAXONOMY.items()}
-        }, ensure_ascii=False)
-        return Extraction.model_validate_json(self.provider.generate(
-            INSTRUCTION, payload, structured_schema(Extraction.model_json_schema()),
-        ))
+        payload = json.dumps(
+            {
+                "transcript": transcript,
+                "taxonomy": {key: item["labels"] for key, item in TAXONOMY.items()},
+            },
+            ensure_ascii=False,
+        )
+        return Extraction.model_validate_json(
+            self.provider.generate(
+                INSTRUCTION,
+                payload,
+                structured_schema(Extraction.model_json_schema()),
+            )
+        )
 
 
 class TranslationStatuses(BaseModel):
@@ -63,9 +73,14 @@ class LLMBacktranslation:
             "statuses in input order, with one of independent, with_help, not_assessed per line. "
             "Interpret the actual heading rather than guessing from the skill. Output no prose."
         )
-        payload = json.dumps([{"text": line, "language": language}
-                              for line, language in lines], ensure_ascii=False)
-        output = TranslationStatuses.model_validate_json(self.provider.generate(
-            instruction, payload, structured_schema(TranslationStatuses.model_json_schema()),
-        ))
+        payload = json.dumps(
+            [{"text": line, "language": language} for line, language in lines], ensure_ascii=False
+        )
+        output = TranslationStatuses.model_validate_json(
+            self.provider.generate(
+                instruction,
+                payload,
+                structured_schema(TranslationStatuses.model_json_schema()),
+            )
+        )
         return list(output.statuses) if len(output.statuses) == len(lines) else [None] * len(lines)

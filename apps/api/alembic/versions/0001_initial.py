@@ -1,6 +1,8 @@
 """Create the initial handover schema."""
-from alembic import op
+
 import sqlalchemy as sa
+
+from alembic import op
 
 revision = "0001"
 down_revision = None
@@ -52,7 +54,9 @@ def upgrade():
     op.create_table(
         "handovers",
         sa.Column("id", sa.Integer, primary_key=True),
-        sa.Column("child_id", sa.Integer, sa.ForeignKey("children.id", ondelete="CASCADE"), nullable=False),
+        sa.Column(
+            "child_id", sa.Integer, sa.ForeignKey("children.id", ondelete="CASCADE"), nullable=False
+        ),
         sa.Column("from_teacher_id", sa.Integer, sa.ForeignKey("teachers.id"), nullable=False),
         sa.Column("from_centre_id", sa.Integer, sa.ForeignKey("centres.id"), nullable=False),
         sa.Column("to_centre_id", sa.Integer, sa.ForeignKey("centres.id"), nullable=True),
@@ -75,7 +79,12 @@ def upgrade():
     op.create_table(
         "observations",
         sa.Column("id", sa.Integer, primary_key=True),
-        sa.Column("handover_id", sa.Integer, sa.ForeignKey("handovers.id", ondelete="CASCADE"), nullable=False),
+        sa.Column(
+            "handover_id",
+            sa.Integer,
+            sa.ForeignKey("handovers.id", ondelete="CASCADE"),
+            nullable=False,
+        ),
         sa.Column("skill_id", sa.String(48), sa.ForeignKey("skills.id"), nullable=False),
         sa.Column("status", sa.String(20), nullable=False),
         sa.Column("evidence_quote", sa.Text, nullable=False),
@@ -89,7 +98,12 @@ def upgrade():
     op.create_table(
         "cards",
         sa.Column("id", sa.Integer, primary_key=True),
-        sa.Column("handover_id", sa.Integer, sa.ForeignKey("handovers.id", ondelete="CASCADE"), nullable=False),
+        sa.Column(
+            "handover_id",
+            sa.Integer,
+            sa.ForeignKey("handovers.id", ondelete="CASCADE"),
+            nullable=False,
+        ),
         sa.Column("version", sa.Integer, nullable=False),
         sa.Column("lang_pair", sa.JSON, nullable=False),
         sa.Column("pdf_path", sa.String(300), nullable=True),
@@ -102,7 +116,9 @@ def upgrade():
     op.create_table(
         "card_views",
         sa.Column("id", sa.Integer, primary_key=True),
-        sa.Column("card_id", sa.Integer, sa.ForeignKey("cards.id", ondelete="CASCADE"), nullable=False),
+        sa.Column(
+            "card_id", sa.Integer, sa.ForeignKey("cards.id", ondelete="CASCADE"), nullable=False
+        ),
         sa.Column("viewer_teacher_id", sa.Integer, sa.ForeignKey("teachers.id"), nullable=True),
         sa.Column("viewed_at", sa.DateTime, nullable=False),
         sa.Column("acknowledged", sa.Boolean, nullable=False),
@@ -111,7 +127,9 @@ def upgrade():
     op.create_table(
         "follow_ups",
         sa.Column("id", sa.Integer, primary_key=True),
-        sa.Column("child_id", sa.Integer, sa.ForeignKey("children.id", ondelete="CASCADE"), nullable=False),
+        sa.Column(
+            "child_id", sa.Integer, sa.ForeignKey("children.id", ondelete="CASCADE"), nullable=False
+        ),
         sa.Column("teacher_id", sa.Integer, sa.ForeignKey("teachers.id"), nullable=True),
         sa.Column("audio_path", sa.String(300), nullable=True),
         sa.Column("text", sa.Text, nullable=True),

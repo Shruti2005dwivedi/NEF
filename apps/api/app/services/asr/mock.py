@@ -7,8 +7,12 @@ from app.services.asr.base import Transcript
 
 class MockASR:
     def transcribe(
-        self, *, filename: str | None = None, audio: bytes | None = None,
-        text: str | None = None, hint: str = "en"
+        self,
+        *,
+        filename: str | None = None,
+        audio: bytes | None = None,
+        text: str | None = None,
+        hint: str = "en",
     ) -> Transcript:
         if text and text.strip():
             return Transcript(text=text.strip(), language=hint, confidence=1)

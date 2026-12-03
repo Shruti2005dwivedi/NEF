@@ -1,11 +1,11 @@
 import json
 
-from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from alembic import command
 from app import deps, seed
 from app.config import DATA_DIR
 from app.main import app

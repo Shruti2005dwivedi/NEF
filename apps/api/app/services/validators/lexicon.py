@@ -5,7 +5,9 @@ from app.services.taxonomy import LEXICON
 
 
 def contains(text: str, term: str) -> bool:
-    return re.search(r"(?<!\w)" + re.escape(term.casefold()) + r"(?!\w)", text.casefold()) is not None
+    return (
+        re.search(r"(?<!\w)" + re.escape(term.casefold()) + r"(?!\w)", text.casefold()) is not None
+    )
 
 
 def negated(text: str) -> bool:

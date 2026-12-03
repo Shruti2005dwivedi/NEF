@@ -5,6 +5,7 @@ from collections import deque
 from datetime import timedelta
 from threading import Lock
 from time import monotonic
+from typing import Annotated
 
 from fastapi import APIRouter, File, HTTPException, Request, Response, UploadFile
 from sqlalchemy import select, update
@@ -13,12 +14,11 @@ from app.config import settings
 from app.models import Card, CardView, Centre, Child, FollowUp, Handover, utc_now
 from app.routers.common import Actor, Db, audit, handover_for, rows_for
 from app.routers.handovers import note_input
-from app.schemas import FollowUpInput, Share
+from app.schemas import CardOut, FollowUpInput, IssuedShareOut, Share, SharedOut
 from app.security import signed_token, token_digest, token_subject
 from app.services.cards.pdf import render_pdf
 from app.services.cards.qr import qr_png
 from app.services.cards.renderer import render_card
-
 
 router = APIRouter()
 LIMIT = 30
@@ -59,8 +59,13 @@ def card_data(db, row, handover):
     child = db.get(Child, handover.child_id)
     if child.consent_status != "granted":
         raise HTTPException(404, "Card unavailable.")
-    return render_card(child, db.get(Centre, handover.from_centre_id), handover,
-                       rows_for(db, handover.id), row.lang_pair)
+    return render_card(
+        child,
+        db.get(Centre, handover.from_centre_id),
+        handover,
+        rows_for(db, handover.id),
+        row.lang_pair,
+    )
 
 
 def link(code):
@@ -88,13 +93,17 @@ def card_pdf(card_id: int, actor: Actor, db: Db):
     row, handover = approved_card(db, actor, card_id)
     card = card_data(db, row, handover)
     image = qr_png(link(row.short_code)) if active(row) and row.short_code else None
-    return Response(render_pdf(card, image), media_type="application/pdf", headers={
-        "Content-Disposition": 'attachment; filename="learning-card.pdf"',
-        "Cache-Control": "private, no-store",
-    })
+    return Response(
+        render_pdf(card, image),
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": 'attachment; filename="learning-card.pdf"',
+            "Cache-Control": "private, no-store",
+        },
+    )
 
 
-@router.post("/cards/{card_id}/share")
+@router.post("/cards/{card_id}/share", response_model=IssuedShareOut)
 def share_card(card_id: int, body: Share, actor: Actor, db: Db):
     row, handover = approved_card(db, actor, card_id)
     card_data(db, row, handover)
@@ -108,11 +117,16 @@ def share_card(card_id: int, body: Share, actor: Actor, db: Db):
     row.expires_at, row.revoked, handover.status = utc_now() + duration, False, "shared"
     audit(db, actor.id, "card_shared", f"card:{row.id}")
     db.commit()
-    return {"code": code, "token": token, "url": link(token),
-            "qr_png": qr_png(link(token)), "expires_at": row.expires_at}
+    return {
+        "code": code,
+        "token": token,
+        "url": link(token),
+        "qr_png": qr_png(link(token)),
+        "expires_at": row.expires_at,
+    }
 
 
-@router.get("/cards/{card_id}/share")
+@router.get("/cards/{card_id}/share", response_model=SharedOut | None)
 def active_share(card_id: int, actor: Actor, db: Db):
     row, handover = approved_card(db, actor, card_id)
     card_data(db, row, handover)
@@ -131,7 +145,7 @@ def revoke_card(card_id: int, actor: Actor, db: Db):
     return {"revoked": True}
 
 
-@router.get("/public/card/{credential}")
+@router.get("/public/card/{credential}", response_model=CardOut)
 def public_card(credential: str, request: Request, response: Response, db: Db):
     rate_limit(request)
     row = resolve(db, credential)
@@ -164,7 +178,9 @@ def public_followup(credential: str, body: FollowUpInput, request: Request, db: 
 
 
 @router.post("/public/card/{credential}/followups/audio", status_code=201)
-def public_followup_audio(credential: str, request: Request, db: Db, audio: UploadFile = File()):
+def public_followup_audio(
+    credential: str, request: Request, db: Db, audio: Annotated[UploadFile, File()]
+):
     rate_limit(request)
     row = resolve(db, credential)
     handover = db.get(Handover, row.handover_id)
@@ -189,12 +205,19 @@ def receive_card(credential: str, request: Request, actor: Actor, db: Db):
     if actor.centre_id == handover.from_centre_id:
         raise HTTPException(409, "Sign in as a teacher at the receiving centre.")
     code = request.headers.get("X-Child-Code", "").strip().upper()
-    if not re.fullmatch(r"[A-Z0-9]{6,16}", code) or not secrets.compare_digest(code, child.pseudonym_code):
+    if not re.fullmatch(r"[A-Z0-9]{6,16}", code) or not secrets.compare_digest(
+        code, child.pseudonym_code
+    ):
         raise HTTPException(403, "Confirm the child code with the sending teacher.")
-    moved = db.execute(update(Child).where(
-        Child.id == child.id, Child.centre_id == handover.from_centre_id,
-        Child.consent_status == "granted",
-    ).values(centre_id=actor.centre_id))
+    moved = db.execute(
+        update(Child)
+        .where(
+            Child.id == child.id,
+            Child.centre_id == handover.from_centre_id,
+            Child.consent_status == "granted",
+        )
+        .values(centre_id=actor.centre_id)
+    )
     if moved.rowcount != 1:
         raise HTTPException(409, "The child’s centre or consent changed. Reload this card.")
     handover.to_centre_id = actor.centre_id
@@ -209,10 +232,20 @@ def lookup(pseudonym: str, centre: int, request: Request, db: Db):
     rate_limit(request)
     if not re.fullmatch(r"[A-Za-z0-9]{6,16}", pseudonym):
         raise HTTPException(404, "Active card not found.")
-    row = db.scalar(select(Card).join(Handover).join(Child).where(
-        Child.pseudonym_code == pseudonym.upper(), Handover.from_centre_id == centre,
-        Child.consent_status == "granted", Card.revoked.is_(False), Card.expires_at > utc_now(),
-    ).order_by(Card.id.desc()).limit(1))
+    row = db.scalar(
+        select(Card)
+        .join(Handover)
+        .join(Child)
+        .where(
+            Child.pseudonym_code == pseudonym.upper(),
+            Handover.from_centre_id == centre,
+            Child.consent_status == "granted",
+            Card.revoked.is_(False),
+            Card.expires_at > utc_now(),
+        )
+        .order_by(Card.id.desc())
+        .limit(1)
+    )
     if not row or not row.short_code:
         raise HTTPException(404, "Active card not found.")
     return {"code": row.short_code}
