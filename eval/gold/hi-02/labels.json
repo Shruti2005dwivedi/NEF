@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "language": "hi",
+  "observations": [
+    {
+      "skill_id": "MATH_ADD_2D_CARRY",
+      "status": "with_help"
+    }
+  ]
+}

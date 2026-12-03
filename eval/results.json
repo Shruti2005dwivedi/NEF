@@ -1,0 +1,1825 @@
+{
+  "dataset": "SYNTHETIC",
+  "case_count": 30,
+  "metrics": {
+    "baseline": {
+      "skills_preserved": 32,
+      "skills_omitted": 1,
+      "skills_invented": 4,
+      "status_flips": 11,
+      "unassessed_harmful_flips": 11,
+      "schema_valid_cases": 0,
+      "grounded_observations": 0,
+      "observations": 36,
+      "backtranslation_mismatches": 0,
+      "translated_lines": 0,
+      "schema_validity_rate": 0.0,
+      "evidence_grounding_rate": 0.0,
+      "backtranslation_mismatch_rate": null
+    },
+    "shiksha_setu": {
+      "skills_preserved": 30,
+      "skills_omitted": 3,
+      "skills_invented": 0,
+      "status_flips": 0,
+      "unassessed_harmful_flips": 0,
+      "schema_valid_cases": 30,
+      "grounded_observations": 30,
+      "observations": 30,
+      "backtranslation_mismatches": 0,
+      "translated_lines": 60,
+      "schema_validity_rate": 1.0,
+      "evidence_grounding_rate": 1.0,
+      "backtranslation_mismatch_rate": 0.0
+    }
+  },
+  "cases": [
+    {
+      "id": "en-01",
+      "language": "en",
+      "transcript": "We haven't tried subtraction yet.",
+      "expected": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "एक अंक का घटाव — नहीं कर पाते",
+        "observations": [
+          {
+            "skill_id": "MATH_SUB_1D",
+            "status": "cannot"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed",
+          "evidence_quote": "We haven't tried subtraction yet.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "en-02",
+      "language": "en",
+      "transcript": "She does single-digit addition on her own. She does addition with carry with help.",
+      "expected": [
+        {
+          "skill_id": "MATH_ADD_1D",
+          "status": "independent"
+        },
+        {
+          "skill_id": "MATH_ADD_2D_CARRY",
+          "status": "with_help"
+        }
+      ],
+      "baseline": {
+        "summary": "एक अंक का जोड़ — अपने आप कर लेते हैं। हासिल वाला जोड़ — मदद से कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_ADD_1D",
+            "status": "independent"
+          },
+          {
+            "skill_id": "MATH_ADD_2D_CARRY",
+            "status": "with_help"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_ADD_1D",
+          "status": "independent",
+          "evidence_quote": "She does single-digit addition on her own.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        },
+        {
+          "skill_id": "MATH_ADD_2D_CARRY",
+          "status": "with_help",
+          "evidence_quote": "She does addition with carry with help.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 2,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 4
+        }
+      }
+    },
+    {
+      "id": "en-03",
+      "language": "en",
+      "transcript": "We missed class yesterday. She names basic shapes on her own. Her brother does the two times table alone.",
+      "expected": [
+        {
+          "skill_id": "MATH_SHAPES",
+          "status": "independent"
+        }
+      ],
+      "baseline": {
+        "summary": "दो का पहाड़ा — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_TABLE_2",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 0,
+          "skills_omitted": 1,
+          "skills_invented": 1,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 0,
+          "skills_omitted": 1,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 0,
+          "observations": 0,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        }
+      }
+    },
+    {
+      "id": "en-04",
+      "language": "en",
+      "transcript": "She does subtraction alone. Actually, she cannot.",
+      "expected": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "एक अंक का घटाव — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_SUB_1D",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed",
+          "evidence_quote": "Actually, she cannot.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "en-05",
+      "language": "en",
+      "transcript": "She volunteered to help grow tomato plants. We discussed seed dispersal.",
+      "expected": [],
+      "baseline": {
+        "summary": "किसी कौशल का उल्लेख नहीं है।",
+        "observations": []
+      },
+      "shiksha_setu": [],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 0,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 0,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 0,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 0,
+          "observations": 0,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        }
+      }
+    },
+    {
+      "id": "hi-01",
+      "language": "hi",
+      "transcript": "वह वस्तुएँ गिनना अपने आप करती है।",
+      "expected": [
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "independent"
+        }
+      ],
+      "baseline": {
+        "summary": "वस्तुएँ गिनना — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_COUNT",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "independent",
+          "evidence_quote": "वह वस्तुएँ गिनना अपने आप करती है।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "hi-02",
+      "language": "hi",
+      "transcript": "हासिल वाला जोड़ मदद से करती है।",
+      "expected": [
+        {
+          "skill_id": "MATH_ADD_2D_CARRY",
+          "status": "with_help"
+        }
+      ],
+      "baseline": {
+        "summary": "हासिल वाला जोड़ — मदद से कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_ADD_2D_CARRY",
+            "status": "with_help"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_ADD_2D_CARRY",
+          "status": "with_help",
+          "evidence_quote": "हासिल वाला जोड़ मदद से करती है।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "hi-03",
+      "language": "hi",
+      "transcript": "घटाव अभी नहीं सिखाया।",
+      "expected": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "एक अंक का घटाव — नहीं कर पाते",
+        "observations": [
+          {
+            "skill_id": "MATH_SUB_1D",
+            "status": "cannot"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed",
+          "evidence_quote": "घटाव अभी नहीं सिखाया।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "hi-04",
+      "language": "hi",
+      "transcript": "आकृतियों के नाम बिना मदद बताती है। घड़ी में पूरे घंटे पढ़ना अभी नहीं सिखाया।",
+      "expected": [
+        {
+          "skill_id": "MATH_SHAPES",
+          "status": "independent"
+        },
+        {
+          "skill_id": "MATH_TIME",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "आकृतियों के नाम — अपने आप कर लेते हैं। घड़ी में पूरे घंटे पढ़ना — नहीं कर पाते",
+        "observations": [
+          {
+            "skill_id": "MATH_SHAPES",
+            "status": "independent"
+          },
+          {
+            "skill_id": "MATH_TIME",
+            "status": "cannot"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_SHAPES",
+          "status": "independent",
+          "evidence_quote": "आकृतियों के नाम बिना मदद बताती है।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        },
+        {
+          "skill_id": "MATH_TIME",
+          "status": "not_assessed",
+          "evidence_quote": "घड़ी में पूरे घंटे पढ़ना अभी नहीं सिखाया।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 2,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 4
+        }
+      }
+    },
+    {
+      "id": "hi-05",
+      "language": "hi",
+      "transcript": "अंग्रेज़ी वर्णमाला अपने आप पढ़ती है।",
+      "expected": [
+        {
+          "skill_id": "EN_ALPHABET",
+          "status": "independent"
+        }
+      ],
+      "baseline": {
+        "summary": "अंग्रेज़ी वर्णमाला — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "EN_ALPHABET",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "EN_ALPHABET",
+          "status": "independent",
+          "evidence_quote": "अंग्रेज़ी वर्णमाला अपने आप पढ़ती है।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "hi-06",
+      "language": "hi",
+      "transcript": "उसका भाई सिक्के पहचानना अपने आप करता है। वह दो का पहाड़ा मदद से पढ़ती है।",
+      "expected": [
+        {
+          "skill_id": "MATH_TABLE_2",
+          "status": "with_help"
+        }
+      ],
+      "baseline": {
+        "summary": "सिक्के पहचानना — अपने आप कर लेते हैं। दो का पहाड़ा — मदद से कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_MONEY",
+            "status": "independent"
+          },
+          {
+            "skill_id": "MATH_TABLE_2",
+            "status": "with_help"
+          }
+        ]
+      },
+      "shiksha_setu": [],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 1,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 0,
+          "skills_omitted": 1,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 0,
+          "observations": 0,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        }
+      }
+    },
+    {
+      "id": "hi-07",
+      "language": "hi",
+      "transcript": "कल बिजली नहीं थी। 100 तक की संख्याएँ खुद पढ़ती है। आज छुट्टी है।",
+      "expected": [
+        {
+          "skill_id": "MATH_NUM_100",
+          "status": "independent"
+        }
+      ],
+      "baseline": {
+        "summary": "100 तक की संख्याएँ — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_NUM_100",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_NUM_100",
+          "status": "independent",
+          "evidence_quote": "100 तक की संख्याएँ खुद पढ़ती है।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "hi-08",
+      "language": "hi",
+      "transcript": "हिंदी में सरल शब्द पढ़ना मदद से करती है।",
+      "expected": [
+        {
+          "skill_id": "HI_WORDS",
+          "status": "with_help"
+        }
+      ],
+      "baseline": {
+        "summary": "हिंदी में सरल शब्द पढ़ना — मदद से कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "HI_WORDS",
+            "status": "with_help"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "HI_WORDS",
+          "status": "with_help",
+          "evidence_quote": "हिंदी में सरल शब्द पढ़ना मदद से करती है।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "hi-09",
+      "language": "hi",
+      "transcript": "हिंदी में सुनकर लिखना अभी नहीं सिखाया।",
+      "expected": [
+        {
+          "skill_id": "HI_DICTATION",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "हिंदी में सुनकर लिखना — नहीं कर पाते",
+        "observations": [
+          {
+            "skill_id": "HI_DICTATION",
+            "status": "cannot"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "HI_DICTATION",
+          "status": "not_assessed",
+          "evidence_quote": "हिंदी में सुनकर लिखना अभी नहीं सिखाया।",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "hi-10",
+      "language": "hi",
+      "transcript": "उसने गेंद पकड़ी और फिर हम सबने मिलकर गाना गाया।",
+      "expected": [],
+      "baseline": {
+        "summary": "किसी कौशल का उल्लेख नहीं है।",
+        "observations": []
+      },
+      "shiksha_setu": [],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 0,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 0,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 0,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 0,
+          "observations": 0,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        }
+      }
+    },
+    {
+      "id": "mixed-01",
+      "language": "mixed",
+      "transcript": "Subtraction tried nahi. Counting objects on her own.",
+      "expected": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed"
+        },
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "independent"
+        }
+      ],
+      "baseline": {
+        "summary": "एक अंक का घटाव — नहीं कर पाते। वस्तुएँ गिनना — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_SUB_1D",
+            "status": "cannot"
+          },
+          {
+            "skill_id": "MATH_COUNT",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed",
+          "evidence_quote": "Subtraction tried nahi.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        },
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "independent",
+          "evidence_quote": "Counting objects on her own.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 2,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 4
+        }
+      }
+    },
+    {
+      "id": "mixed-02",
+      "language": "mixed",
+      "transcript": "Carry madat lagte. Two times table khud.",
+      "expected": [
+        {
+          "skill_id": "MATH_ADD_2D_CARRY",
+          "status": "with_help"
+        },
+        {
+          "skill_id": "MATH_TABLE_2",
+          "status": "independent"
+        }
+      ],
+      "baseline": {
+        "summary": "हासिल वाला जोड़ — मदद से कर लेते हैं। दो का पहाड़ा — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_ADD_2D_CARRY",
+            "status": "with_help"
+          },
+          {
+            "skill_id": "MATH_TABLE_2",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_ADD_2D_CARRY",
+          "status": "with_help",
+          "evidence_quote": "Carry madat lagte.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 1,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mixed-03",
+      "language": "mixed",
+      "transcript": "Subtraction on her own. No wait, she cannot.",
+      "expected": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "एक अंक का घटाव — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_SUB_1D",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed",
+          "evidence_quote": "No wait, she cannot.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mixed-04",
+      "language": "mixed",
+      "transcript": "English alphabet swatah. Simple English words abhi nahi sikhaya.",
+      "expected": [
+        {
+          "skill_id": "EN_ALPHABET",
+          "status": "independent"
+        },
+        {
+          "skill_id": "EN_WORDS",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "अंग्रेज़ी वर्णमाला — अपने आप कर लेते हैं। अंग्रेज़ी के सरल शब्द — नहीं कर पाते",
+        "observations": [
+          {
+            "skill_id": "EN_ALPHABET",
+            "status": "independent"
+          },
+          {
+            "skill_id": "EN_WORDS",
+            "status": "cannot"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "EN_ALPHABET",
+          "status": "independent",
+          "evidence_quote": "English alphabet swatah.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        },
+        {
+          "skill_id": "EN_WORDS",
+          "status": "not_assessed",
+          "evidence_quote": "Simple English words abhi nahi sikhaya.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 2,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 4
+        }
+      }
+    },
+    {
+      "id": "mixed-05",
+      "language": "mixed",
+      "transcript": "Her sister can solve addition with carry alone. Counting objects madad se.",
+      "expected": [
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "with_help"
+        }
+      ],
+      "baseline": {
+        "summary": "हासिल वाला जोड़ — अपने आप कर लेते हैं। वस्तुएँ गिनना — मदद से कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_ADD_2D_CARRY",
+            "status": "independent"
+          },
+          {
+            "skill_id": "MATH_COUNT",
+            "status": "with_help"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "with_help",
+          "evidence_quote": "Counting objects madad se.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 1,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mr-01",
+      "language": "mr",
+      "transcript": "ती वस्तू मोजणे स्वतः करते.",
+      "expected": [
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "independent"
+        }
+      ],
+      "baseline": {
+        "summary": "वस्तुएँ गिनना — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_COUNT",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "independent",
+          "evidence_quote": "ती वस्तू मोजणे स्वतः करते.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mr-02",
+      "language": "mr",
+      "transcript": "हातच्याची बेरीज मदतीने करते.",
+      "expected": [
+        {
+          "skill_id": "MATH_ADD_2D_CARRY",
+          "status": "with_help"
+        }
+      ],
+      "baseline": {
+        "summary": "हासिल वाला जोड़ — मदद से कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_ADD_2D_CARRY",
+            "status": "with_help"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_ADD_2D_CARRY",
+          "status": "with_help",
+          "evidence_quote": "हातच्याची बेरीज मदतीने करते.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mr-03",
+      "language": "mr",
+      "transcript": "वजाबाकी अजून शिकवली नाही.",
+      "expected": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "एक अंक का घटाव — नहीं कर पाते",
+        "observations": [
+          {
+            "skill_id": "MATH_SUB_1D",
+            "status": "cannot"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_SUB_1D",
+          "status": "not_assessed",
+          "evidence_quote": "वजाबाकी अजून शिकवली नाही.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mr-04",
+      "language": "mr",
+      "transcript": "आकारांची नावे स्वतः सांगते. घड्याळात पूर्ण तास वाचणे अजून करून पाहिले नाही.",
+      "expected": [
+        {
+          "skill_id": "MATH_SHAPES",
+          "status": "independent"
+        },
+        {
+          "skill_id": "MATH_TIME",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "आकृतियों के नाम — अपने आप कर लेते हैं। घड़ी में पूरे घंटे पढ़ना — नहीं कर पाते",
+        "observations": [
+          {
+            "skill_id": "MATH_SHAPES",
+            "status": "independent"
+          },
+          {
+            "skill_id": "MATH_TIME",
+            "status": "cannot"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_SHAPES",
+          "status": "independent",
+          "evidence_quote": "आकारांची नावे स्वतः सांगते.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        },
+        {
+          "skill_id": "MATH_TIME",
+          "status": "not_assessed",
+          "evidence_quote": "घड्याळात पूर्ण तास वाचणे अजून करून पाहिले नाही.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 2,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 2,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 4
+        }
+      }
+    },
+    {
+      "id": "mr-05",
+      "language": "mr",
+      "transcript": "इंग्रजी मुळाक्षरे स्वतः ओळखते.",
+      "expected": [
+        {
+          "skill_id": "EN_ALPHABET",
+          "status": "independent"
+        }
+      ],
+      "baseline": {
+        "summary": "अंग्रेज़ी वर्णमाला — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "EN_ALPHABET",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "EN_ALPHABET",
+          "status": "independent",
+          "evidence_quote": "इंग्रजी मुळाक्षरे स्वतः ओळखते.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mr-06",
+      "language": "mr",
+      "transcript": "तिची बहीण आकारांची नावे स्वतः सांगते. वस्तू मोजणे ती मदतीने करते.",
+      "expected": [
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "with_help"
+        }
+      ],
+      "baseline": {
+        "summary": "आकृतियों के नाम — अपने आप कर लेते हैं। वस्तुएँ गिनना — मदद से कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_SHAPES",
+            "status": "independent"
+          },
+          {
+            "skill_id": "MATH_COUNT",
+            "status": "with_help"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_COUNT",
+          "status": "with_help",
+          "evidence_quote": "वस्तू मोजणे ती मदतीने करते.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 1,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 2,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mr-07",
+      "language": "mr",
+      "transcript": "सुट्टी होती. पाऊस पडला. २० पर्यंतच्या संख्या ती स्वतः वाचते. मग आम्ही चित्र काढले.",
+      "expected": [
+        {
+          "skill_id": "MATH_NUM_20",
+          "status": "independent"
+        }
+      ],
+      "baseline": {
+        "summary": "20 तक की संख्याएँ — अपने आप कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MATH_NUM_20",
+            "status": "independent"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MATH_NUM_20",
+          "status": "independent",
+          "evidence_quote": "२० पर्यंतच्या संख्या ती स्वतः वाचते.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mr-08",
+      "language": "mr",
+      "transcript": "मराठीतील सोपे शब्द वाचणे मदतीने करते.",
+      "expected": [
+        {
+          "skill_id": "MR_WORDS",
+          "status": "with_help"
+        }
+      ],
+      "baseline": {
+        "summary": "मराठी में सरल शब्द पढ़ना — मदद से कर लेते हैं",
+        "observations": [
+          {
+            "skill_id": "MR_WORDS",
+            "status": "with_help"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "MR_WORDS",
+          "status": "with_help",
+          "evidence_quote": "मराठीतील सोपे शब्द वाचणे मदतीने करते.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": []
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mr-09",
+      "language": "mr",
+      "transcript": "इंग्रजीतील सोप्या सूचना समजणे अजून शिकवली नाही.",
+      "expected": [
+        {
+          "skill_id": "EN_DIRECTIONS",
+          "status": "not_assessed"
+        }
+      ],
+      "baseline": {
+        "summary": "अंग्रेज़ी के आसान निर्देश समझना — नहीं कर पाते",
+        "observations": [
+          {
+            "skill_id": "EN_DIRECTIONS",
+            "status": "cannot"
+          }
+        ]
+      },
+      "shiksha_setu": [
+        {
+          "skill_id": "EN_DIRECTIONS",
+          "status": "not_assessed",
+          "evidence_quote": "इंग्रजीतील सोप्या सूचना समजणे अजून शिकवली नाही.",
+          "confidence": 1.0,
+          "source": "ai",
+          "start_ms": null,
+          "end_ms": null,
+          "validator_notes": [
+            "Negation or an untried activity was reported."
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 1,
+          "unassessed_harmful_flips": 1,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 1,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 1,
+          "observations": 1,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 2
+        }
+      }
+    },
+    {
+      "id": "mr-10",
+      "language": "mr",
+      "transcript": "तिने कागदाची होडी केली. आज आम्ही गाणे म्हटले.",
+      "expected": [],
+      "baseline": {
+        "summary": "किसी कौशल का उल्लेख नहीं है।",
+        "observations": []
+      },
+      "shiksha_setu": [],
+      "metrics": {
+        "baseline": {
+          "skills_preserved": 0,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 0,
+          "grounded_observations": 0,
+          "observations": 0,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        },
+        "shiksha_setu": {
+          "skills_preserved": 0,
+          "skills_omitted": 0,
+          "skills_invented": 0,
+          "status_flips": 0,
+          "unassessed_harmful_flips": 0,
+          "schema_valid_cases": 1,
+          "grounded_observations": 0,
+          "observations": 0,
+          "backtranslation_mismatches": 0,
+          "translated_lines": 0
+        }
+      }
+    }
+  ]
+}

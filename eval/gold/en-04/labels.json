@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "language": "en",
+  "observations": [
+    {
+      "skill_id": "MATH_SUB_1D",
+      "status": "not_assessed"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     backtranslation: str = "mock"
     web_origin: str = "http://localhost:3000"
     jwt_secret: str = ""
+    admin_emails: str = "demo@shikshasetu.test"
+    eval_results: str = "../../eval/results.json"
 
 
 settings = Settings()

@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "language": "hi",
+  "observations": [
+    {
+      "skill_id": "MATH_SHAPES",
+      "status": "independent"
+    },
+    {
+      "skill_id": "MATH_TIME",
+      "status": "not_assessed"
+    }
+  ]
+}

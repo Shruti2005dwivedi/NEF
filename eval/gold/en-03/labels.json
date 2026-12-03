@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "language": "en",
+  "observations": [
+    {
+      "skill_id": "MATH_SHAPES",
+      "status": "independent"
+    }
+  ]
+}

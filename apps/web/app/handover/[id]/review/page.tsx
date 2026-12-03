@@ -7,6 +7,7 @@ import { ArrowLeft, Check, ChevronDown, ClipboardCheck, Plus, X } from "lucide-r
 import { CardView, localized, statusIcons } from "../../../../components/card-view";
 import { useCopy, useSettings } from "../../../../components/providers";
 import { Loading, Problem } from "../../../../components/states";
+import { SyntheticCompare } from "../../../../components/synthetic-compare";
 import { Button } from "../../../../components/ui/button";
 import { api, download, post, type Card, type Handover, type Language, type Observation, type Skill, type Status } from "../../../../lib/api";
 import { useLoad } from "../../../../lib/use-load";
@@ -169,6 +170,7 @@ export default function Review({ params }: { params: { id: string } }) {
           player.current.currentTime = ms / 1000;
           player.current.play().catch(() => undefined);
         }} /> : <p className="muted">{copy("The transcript appears after processing.", "प्रतिलिपि प्रक्रिया के बाद दिखेगी।", "प्रक्रियेनंतर मजकूर दिसेल.")}</p>}
+        {record.sample && <SyntheticCompare sample={record.sample} />}
         <details>
           <summary>{copy("How was this generated?", "यह कैसे तैयार हुआ?", "हे कसे तयार झाले?")}</summary>
           <ol className="stack">

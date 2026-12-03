@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "language": "mixed",
+  "observations": [
+    {
+      "skill_id": "MATH_COUNT",
+      "status": "with_help"
+    }
+  ]
+}

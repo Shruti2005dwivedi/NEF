@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "language": "mixed",
+  "observations": [
+    {
+      "skill_id": "MATH_ADD_2D_CARRY",
+      "status": "with_help"
+    },
+    {
+      "skill_id": "MATH_TABLE_2",
+      "status": "independent"
+    }
+  ]
+}

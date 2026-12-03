@@ -144,6 +144,11 @@ button.evidence-mark { min-height: 48px; }
 .share-qr { border: 1px solid var(--line); border-radius: .6rem; background: white; }
 .share-code { font-size: 1.65rem; letter-spacing: .2em; }
 .card-preview section { gap: .35rem; }
+.chart { height: 220px; min-width: 0; }
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; text-align: start; }
+.data-table td, .data-table th { text-align: start; padding: .7rem; border-bottom: 1px solid var(--line); }
+.case { border-bottom: 1px solid var(--line); padding-bottom: .5rem; overflow-wrap: anywhere; }
 @media print {
   @page { size: A5; margin: 12mm; }
   .header, .footer, .no-print, .toast-region, .skip-link { display: none !important; }

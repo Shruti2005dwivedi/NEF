@@ -46,6 +46,7 @@ def response_for(db, row, languages=("en", "mr")):
     return serialize(row, "id", "child_id", "status", "transcript", "created_at",
                      "approved_at", "trace", "needs_rerecord", "teacher_edited") | {
         "has_audio": bool(row.audio_path),
+        "sample": row.audio_filename if not row.audio_path and row.audio_filename in load_data("samples.json") else None,
         "card_id": card.id if card else None,
         "observations": [serialize(obs, *OBS_FIELDS) for obs in observations],
         "preview": render_card(db.get(Child, row.child_id), db.get(Centre, row.from_centre_id),

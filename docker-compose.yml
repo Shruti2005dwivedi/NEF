@@ -8,6 +8,8 @@ services:
       BACKTRANSLATION: ${BACKTRANSLATION:-mock}
       WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
       JWT_SECRET: ${JWT_SECRET:-}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-demo@shikshasetu.test}
+      EVAL_RESULTS: /eval/results.json
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
@@ -15,6 +17,7 @@ services:
       - "8000:8000"
     volumes:
       - storage:/app/storage
+      - ./eval:/eval:ro
   web:
     build: ./apps/web
     environment:

@@ -45,6 +45,7 @@ export default function Dashboard() {
       <div className="row">
         <Button asChild variant="secondary"><Link href="/children/new"><Plus size={18} />{copy("Add child", "बच्चा जोड़ें", "मूल जोडा")}</Link></Button>
         <Button asChild><Link href="/handover/new"><Mic size={18} />{copy("New handover", "नया कार्ड", "नवीन हस्तांतरण")}</Link></Button>
+        {teacher.is_admin && <Button asChild variant="ghost"><Link href="/admin">{copy("Centre insights", "केंद्र की जानकारी", "केंद्राचा आढावा")}</Link></Button>}
       </div>
     </div>
     <QueueStatus />

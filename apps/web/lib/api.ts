@@ -9,7 +9,7 @@ export type Child = {
   home_language: Language; consent_status: string; centre_id: number;
 };
 export type Centre = { id: number; name: string; area: string; city: string };
-export type Teacher = { id: number; name: string; centre: string; centre_id: number; language_pref: Language };
+export type Teacher = { id: number; name: string; centre: string; centre_id: number; language_pref: Language; is_admin?: boolean };
 export type HandoverSummary = { id: number; child_id: number; status: string; created_at: string };
 export type Observation = {
   skill_id: string; status: Status; evidence_quote: string; confidence: number | null;
@@ -23,7 +23,7 @@ export type Card = {
 };
 export type Handover = HandoverSummary & {
   transcript: string | null; trace: { step: string; passed: boolean; skill_id?: string; result?: unknown; flags?: unknown[] }[];
-  needs_rerecord: boolean; has_audio: boolean; card_id: number | null;
+  needs_rerecord: boolean; has_audio: boolean; card_id: number | null; sample: string | null;
   observations: Observation[]; preview: Card; teacher_edited: boolean;
 };
 export type Skill = { id: string; labels: Record<Language, string>; probe_activity: Record<Language, string>; level: number; prerequisites: string[] };

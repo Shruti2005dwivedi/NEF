@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "language": "mixed",
+  "observations": [
+    {
+      "skill_id": "MATH_SUB_1D",
+      "status": "not_assessed"
+    },
+    {
+      "skill_id": "MATH_COUNT",
+      "status": "independent"
+    }
+  ]
+}

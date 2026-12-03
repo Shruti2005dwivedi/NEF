@@ -6,6 +6,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import delete, select
 
 from app.models import AuditLog, Card, Centre, Child, FollowUp, Handover, Teacher, utc_now
+from app.routers.admin import is_admin
 from app.routers.common import Actor, Db, audit, child_for, rows_for, serialize
 from app.schemas import ChildInput, Consent, FollowUpInput, Login
 from app.security import password_hash, signed_token, verify_password
@@ -32,6 +33,7 @@ def login(body: Login, db: Db):
 def me(actor: Actor, db: Db):
     return serialize(actor, "id", "name", "email", "centre_id", "language_pref") | {
         "centre": db.get(Centre, actor.centre_id).name,
+        "is_admin": is_admin(actor),
     }
 
 

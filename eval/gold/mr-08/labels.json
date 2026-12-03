@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "language": "mr",
+  "observations": [
+    {
+      "skill_id": "MR_WORDS",
+      "status": "with_help"
+    }
+  ]
+}
