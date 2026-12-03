@@ -1,0 +1,1500 @@
+[
+  {
+    "id": "MATH_NUM_20",
+    "subject": "Maths",
+    "level": 1,
+    "prerequisites": [],
+    "labels": {
+      "en": "Numbers to 20",
+      "hi": "20 तक की संख्याएँ",
+      "mr": "२० पर्यंतच्या संख्या"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 7, 12, 19",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 7, 12, 19",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 7, 12, 19"
+    },
+    "keywords": {
+      "en": [
+        "numbers to 20"
+      ],
+      "hi": [
+        "20 तक की संख्याएँ"
+      ],
+      "mr": [
+        "२० पर्यंतच्या संख्या"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_NUM_100",
+    "subject": "Maths",
+    "level": 2,
+    "prerequisites": [
+      "MATH_NUM_20"
+    ],
+    "labels": {
+      "en": "Numbers to 100",
+      "hi": "100 तक की संख्याएँ",
+      "mr": "१०० पर्यंतच्या संख्या"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 46, 83",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 46, 83",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 46, 83"
+    },
+    "keywords": {
+      "en": [
+        "numbers to 100"
+      ],
+      "hi": [
+        "100 तक की संख्याएँ"
+      ],
+      "mr": [
+        "१०० पर्यंतच्या संख्या"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_COUNT",
+    "subject": "Maths",
+    "level": 1,
+    "prerequisites": [],
+    "labels": {
+      "en": "Counting objects",
+      "hi": "वस्तुएँ गिनना",
+      "mr": "वस्तू मोजणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. ● ● ● ● ●",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। ● ● ● ● ●",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. ● ● ● ● ●"
+    },
+    "keywords": {
+      "en": [
+        "counting objects"
+      ],
+      "hi": [
+        "वस्तुएँ गिनना"
+      ],
+      "mr": [
+        "वस्तू मोजणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_PLACE",
+    "subject": "Maths",
+    "level": 2,
+    "prerequisites": [
+      "MATH_NUM_100"
+    ],
+    "labels": {
+      "en": "Place value",
+      "hi": "स्थानीय मान",
+      "mr": "स्थानिक किंमत"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 34 = 30 + 4",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 34 = 30 + 4",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 34 = 30 + 4"
+    },
+    "keywords": {
+      "en": [
+        "place value"
+      ],
+      "hi": [
+        "स्थानीय मान"
+      ],
+      "mr": [
+        "स्थानिक किंमत"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_ADD_1D",
+    "subject": "Maths",
+    "level": 1,
+    "prerequisites": [
+      "MATH_COUNT"
+    ],
+    "labels": {
+      "en": "Single-digit addition",
+      "hi": "एक अंक का जोड़",
+      "mr": "एक अंकी बेरीज"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 4 + 3",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 4 + 3",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 4 + 3"
+    },
+    "keywords": {
+      "en": [
+        "single-digit addition"
+      ],
+      "hi": [
+        "एक अंक का जोड़"
+      ],
+      "mr": [
+        "एक अंकी बेरीज"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_ADD_2D",
+    "subject": "Maths",
+    "level": 2,
+    "prerequisites": [
+      "MATH_ADD_1D",
+      "MATH_PLACE"
+    ],
+    "labels": {
+      "en": "Addition without carry",
+      "hi": "बिना हासिल का जोड़",
+      "mr": "बिनहातच्याची बेरीज"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 23 + 14",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 23 + 14",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 23 + 14"
+    },
+    "keywords": {
+      "en": [
+        "addition without carry"
+      ],
+      "hi": [
+        "बिना हासिल का जोड़"
+      ],
+      "mr": [
+        "बिनहातच्याची बेरीज"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_ADD_2D_CARRY",
+    "subject": "Maths",
+    "level": 3,
+    "prerequisites": [
+      "MATH_ADD_2D"
+    ],
+    "labels": {
+      "en": "Addition with carry",
+      "hi": "हासिल वाला जोड़",
+      "mr": "हातच्याची बेरीज"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 27 + 18",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 27 + 18",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 27 + 18"
+    },
+    "keywords": {
+      "en": [
+        "addition with carry",
+        "carry",
+        "haath ka"
+      ],
+      "hi": [
+        "हासिल वाला जोड़"
+      ],
+      "mr": [
+        "हातच्याची बेरीज"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_SUB_1D",
+    "subject": "Maths",
+    "level": 1,
+    "prerequisites": [
+      "MATH_COUNT"
+    ],
+    "labels": {
+      "en": "Single-digit subtraction",
+      "hi": "एक अंक का घटाव",
+      "mr": "एक अंकी वजाबाकी"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 7 − 2",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 7 − 2",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 7 − 2"
+    },
+    "keywords": {
+      "en": [
+        "single-digit subtraction",
+        "subtraction",
+        "bakaya",
+        "vajabaki",
+        "घटाव",
+        "वजाबाकी"
+      ],
+      "hi": [
+        "एक अंक का घटाव"
+      ],
+      "mr": [
+        "एक अंकी वजाबाकी"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_SUB_2D",
+    "subject": "Maths",
+    "level": 2,
+    "prerequisites": [
+      "MATH_SUB_1D",
+      "MATH_PLACE"
+    ],
+    "labels": {
+      "en": "Subtraction without borrowing",
+      "hi": "बिना उधार का घटाव",
+      "mr": "उधार न घेता वजाबाकी"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 48 − 25",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 48 − 25",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 48 − 25"
+    },
+    "keywords": {
+      "en": [
+        "subtraction without borrowing"
+      ],
+      "hi": [
+        "बिना उधार का घटाव"
+      ],
+      "mr": [
+        "उधार न घेता वजाबाकी"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_SUB_2D_BORROW",
+    "subject": "Maths",
+    "level": 3,
+    "prerequisites": [
+      "MATH_SUB_2D"
+    ],
+    "labels": {
+      "en": "Subtraction with borrowing",
+      "hi": "उधार वाला घटाव",
+      "mr": "उधार घेऊन वजाबाकी"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 42 − 17",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 42 − 17",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 42 − 17"
+    },
+    "keywords": {
+      "en": [
+        "subtraction with borrowing"
+      ],
+      "hi": [
+        "उधार वाला घटाव"
+      ],
+      "mr": [
+        "उधार घेऊन वजाबाकी"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_TABLE_2",
+    "subject": "Maths",
+    "level": 2,
+    "prerequisites": [
+      "MATH_ADD_1D"
+    ],
+    "labels": {
+      "en": "Two times table",
+      "hi": "दो का पहाड़ा",
+      "mr": "दोनचा पाढा"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 2 × 3",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 2 × 3",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 2 × 3"
+    },
+    "keywords": {
+      "en": [
+        "two times table"
+      ],
+      "hi": [
+        "दो का पहाड़ा"
+      ],
+      "mr": [
+        "दोनचा पाढा"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_TABLE_3",
+    "subject": "Maths",
+    "level": 3,
+    "prerequisites": [
+      "MATH_TABLE_2"
+    ],
+    "labels": {
+      "en": "Three times table",
+      "hi": "तीन का पहाड़ा",
+      "mr": "तीनचा पाढा"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 3 × 4",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 3 × 4",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 3 × 4"
+    },
+    "keywords": {
+      "en": [
+        "three times table"
+      ],
+      "hi": [
+        "तीन का पहाड़ा"
+      ],
+      "mr": [
+        "तीनचा पाढा"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_TABLE_4",
+    "subject": "Maths",
+    "level": 3,
+    "prerequisites": [
+      "MATH_TABLE_2"
+    ],
+    "labels": {
+      "en": "Four times table",
+      "hi": "चार का पहाड़ा",
+      "mr": "चारचा पाढा"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 4 × 3",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 4 × 3",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 4 × 3"
+    },
+    "keywords": {
+      "en": [
+        "four times table"
+      ],
+      "hi": [
+        "चार का पहाड़ा"
+      ],
+      "mr": [
+        "चारचा पाढा"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_TABLE_5",
+    "subject": "Maths",
+    "level": 3,
+    "prerequisites": [
+      "MATH_TABLE_2"
+    ],
+    "labels": {
+      "en": "Five times table",
+      "hi": "पाँच का पहाड़ा",
+      "mr": "पाचचा पाढा"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 5 × 4",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 5 × 4",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 5 × 4"
+    },
+    "keywords": {
+      "en": [
+        "five times table"
+      ],
+      "hi": [
+        "पाँच का पहाड़ा"
+      ],
+      "mr": [
+        "पाचचा पाढा"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_WORD_ADD",
+    "subject": "Maths",
+    "level": 3,
+    "prerequisites": [
+      "MATH_ADD_2D"
+    ],
+    "labels": {
+      "en": "Addition word problems",
+      "hi": "जोड़ के शाब्दिक सवाल",
+      "mr": "बेरीजची शाब्दिक उदाहरणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 12 + 15",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 12 + 15",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 12 + 15"
+    },
+    "keywords": {
+      "en": [
+        "addition word problems"
+      ],
+      "hi": [
+        "जोड़ के शाब्दिक सवाल"
+      ],
+      "mr": [
+        "बेरीजची शाब्दिक उदाहरणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_WORD_SUB",
+    "subject": "Maths",
+    "level": 3,
+    "prerequisites": [
+      "MATH_SUB_2D"
+    ],
+    "labels": {
+      "en": "Subtraction word problems",
+      "hi": "घटाव के शाब्दिक सवाल",
+      "mr": "वजाबाकीची शाब्दिक उदाहरणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 35 − 12",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 35 − 12",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 35 − 12"
+    },
+    "keywords": {
+      "en": [
+        "subtraction word problems"
+      ],
+      "hi": [
+        "घटाव के शाब्दिक सवाल"
+      ],
+      "mr": [
+        "वजाबाकीची शाब्दिक उदाहरणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_SHAPES",
+    "subject": "Maths",
+    "level": 1,
+    "prerequisites": [],
+    "labels": {
+      "en": "Naming basic shapes",
+      "hi": "आकृतियों के नाम",
+      "mr": "आकारांची नावे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. △ □ ○",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। △ □ ○",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. △ □ ○"
+    },
+    "keywords": {
+      "en": [
+        "naming basic shapes"
+      ],
+      "hi": [
+        "आकृतियों के नाम"
+      ],
+      "mr": [
+        "आकारांची नावे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_TIME",
+    "subject": "Maths",
+    "level": 3,
+    "prerequisites": [
+      "MATH_NUM_20"
+    ],
+    "labels": {
+      "en": "Reading whole hours",
+      "hi": "घड़ी में पूरे घंटे पढ़ना",
+      "mr": "घड्याळात पूर्ण तास वाचणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 🕒",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 🕒",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 🕒"
+    },
+    "keywords": {
+      "en": [
+        "reading whole hours"
+      ],
+      "hi": [
+        "घड़ी में पूरे घंटे पढ़ना"
+      ],
+      "mr": [
+        "घड्याळात पूर्ण तास वाचणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_MONEY",
+    "subject": "Maths",
+    "level": 2,
+    "prerequisites": [
+      "MATH_COUNT"
+    ],
+    "labels": {
+      "en": "Recognising coins",
+      "hi": "सिक्के पहचानना",
+      "mr": "नाणी ओळखणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. ₹1, ₹2, ₹5",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। ₹1, ₹2, ₹5",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. ₹1, ₹2, ₹5"
+    },
+    "keywords": {
+      "en": [
+        "recognising coins"
+      ],
+      "hi": [
+        "सिक्के पहचानना"
+      ],
+      "mr": [
+        "नाणी ओळखणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_CHANGE",
+    "subject": "Maths",
+    "level": 4,
+    "prerequisites": [
+      "MATH_MONEY",
+      "MATH_SUB_2D"
+    ],
+    "labels": {
+      "en": "Working out change",
+      "hi": "बाकी पैसे निकालना",
+      "mr": "परत द्यायचे पैसे मोजणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. ₹10 − ₹6",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। ₹10 − ₹6",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. ₹10 − ₹6"
+    },
+    "keywords": {
+      "en": [
+        "working out change"
+      ],
+      "hi": [
+        "बाकी पैसे निकालना"
+      ],
+      "mr": [
+        "परत द्यायचे पैसे मोजणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_ORDER",
+    "subject": "Maths",
+    "level": 2,
+    "prerequisites": [
+      "MATH_NUM_20"
+    ],
+    "labels": {
+      "en": "Ordering numbers",
+      "hi": "संख्याएँ क्रम में लगाना",
+      "mr": "संख्या क्रमाने लावणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 15, 8, 12",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 15, 8, 12",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 15, 8, 12"
+    },
+    "keywords": {
+      "en": [
+        "ordering numbers"
+      ],
+      "hi": [
+        "संख्याएँ क्रम में लगाना"
+      ],
+      "mr": [
+        "संख्या क्रमाने लावणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_COMPARE",
+    "subject": "Maths",
+    "level": 2,
+    "prerequisites": [
+      "MATH_NUM_20"
+    ],
+    "labels": {
+      "en": "Comparing numbers",
+      "hi": "संख्याओं की तुलना",
+      "mr": "संख्यांची तुलना"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. 13, 17",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। 13, 17",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. 13, 17"
+    },
+    "keywords": {
+      "en": [
+        "comparing numbers"
+      ],
+      "hi": [
+        "संख्याओं की तुलना"
+      ],
+      "mr": [
+        "संख्यांची तुलना"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_MEASURE",
+    "subject": "Maths",
+    "level": 3,
+    "prerequisites": [
+      "MATH_COUNT"
+    ],
+    "labels": {
+      "en": "Measuring length",
+      "hi": "लंबाई मापना",
+      "mr": "लांबी मोजणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. cm",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। cm",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. cm"
+    },
+    "keywords": {
+      "en": [
+        "measuring length"
+      ],
+      "hi": [
+        "लंबाई मापना"
+      ],
+      "mr": [
+        "लांबी मोजणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MATH_HALVES",
+    "subject": "Maths",
+    "level": 4,
+    "prerequisites": [
+      "MATH_COUNT"
+    ],
+    "labels": {
+      "en": "Finding halves",
+      "hi": "आधा भाग पहचानना",
+      "mr": "अर्धा भाग ओळखणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. ½",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। ½",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. ½"
+    },
+    "keywords": {
+      "en": [
+        "finding halves"
+      ],
+      "hi": [
+        "आधा भाग पहचानना"
+      ],
+      "mr": [
+        "अर्धा भाग ओळखणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MR_LETTERS",
+    "subject": "Marathi",
+    "level": 1,
+    "prerequisites": [],
+    "labels": {
+      "en": "Recognising letters in Marathi",
+      "hi": "मराठी में अक्षर पहचानना",
+      "mr": "मराठीतील अक्षरे ओळखणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. क, म, स",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। क, म, स",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. क, म, स"
+    },
+    "keywords": {
+      "en": [
+        "recognising letters in marathi"
+      ],
+      "hi": [
+        "मराठी में अक्षर पहचानना"
+      ],
+      "mr": [
+        "मराठीतील अक्षरे ओळखणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MR_MATRAS",
+    "subject": "Marathi",
+    "level": 1,
+    "prerequisites": [
+      "MR_LETTERS"
+    ],
+    "labels": {
+      "en": "Reading vowel signs in Marathi",
+      "hi": "मराठी में मात्राएँ पढ़ना",
+      "mr": "मराठीतील मात्रा वाचणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. क, का, कि",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। क, का, कि",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. क, का, कि"
+    },
+    "keywords": {
+      "en": [
+        "reading vowel signs in marathi"
+      ],
+      "hi": [
+        "मराठी में मात्राएँ पढ़ना"
+      ],
+      "mr": [
+        "मराठीतील मात्रा वाचणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MR_WORDS",
+    "subject": "Marathi",
+    "level": 2,
+    "prerequisites": [
+      "MR_MATRAS"
+    ],
+    "labels": {
+      "en": "Reading simple words in Marathi",
+      "hi": "मराठी में सरल शब्द पढ़ना",
+      "mr": "मराठीतील सोपे शब्द वाचणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. घर, कमळ",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। घर, कमळ",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. घर, कमळ"
+    },
+    "keywords": {
+      "en": [
+        "reading simple words in marathi"
+      ],
+      "hi": [
+        "मराठी में सरल शब्द पढ़ना"
+      ],
+      "mr": [
+        "मराठीतील सोपे शब्द वाचणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MR_SENTENCES",
+    "subject": "Marathi",
+    "level": 2,
+    "prerequisites": [
+      "MR_WORDS"
+    ],
+    "labels": {
+      "en": "Reading sentences in Marathi",
+      "hi": "मराठी में वाक्य पढ़ना",
+      "mr": "मराठीतील वाक्ये वाचणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. राम घरी गेला.",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। राम घरी गेला.",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. राम घरी गेला."
+    },
+    "keywords": {
+      "en": [
+        "reading sentences in marathi"
+      ],
+      "hi": [
+        "मराठी में वाक्य पढ़ना"
+      ],
+      "mr": [
+        "मराठीतील वाक्ये वाचणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MR_COPY",
+    "subject": "Marathi",
+    "level": 2,
+    "prerequisites": [
+      "MR_LETTERS"
+    ],
+    "labels": {
+      "en": "Copying words in Marathi",
+      "hi": "मराठी में देखकर शब्द लिखना",
+      "mr": "मराठीतील पाहून शब्द लिहिणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. घर, फूल",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। घर, फूल",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. घर, फूल"
+    },
+    "keywords": {
+      "en": [
+        "copying words in marathi"
+      ],
+      "hi": [
+        "मराठी में देखकर शब्द लिखना"
+      ],
+      "mr": [
+        "मराठीतील पाहून शब्द लिहिणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MR_DICTATION",
+    "subject": "Marathi",
+    "level": 3,
+    "prerequisites": [
+      "MR_WORDS"
+    ],
+    "labels": {
+      "en": "Writing from dictation in Marathi",
+      "hi": "मराठी में सुनकर लिखना",
+      "mr": "मराठीतील ऐकून लिहिणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. घर, पाणी",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। घर, पाणी",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. घर, पाणी"
+    },
+    "keywords": {
+      "en": [
+        "writing from dictation in marathi"
+      ],
+      "hi": [
+        "मराठी में सुनकर लिखना"
+      ],
+      "mr": [
+        "मराठीतील ऐकून लिहिणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MR_COMPREHENSION",
+    "subject": "Marathi",
+    "level": 3,
+    "prerequisites": [
+      "MR_SENTENCES"
+    ],
+    "labels": {
+      "en": "Understanding a short story in Marathi",
+      "hi": "मराठी में छोटी कहानी समझना",
+      "mr": "मराठीतील छोटी गोष्ट समजून घेणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. राम घरी गेला.",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। राम घरी गेला.",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. राम घरी गेला."
+    },
+    "keywords": {
+      "en": [
+        "understanding a short story in marathi"
+      ],
+      "hi": [
+        "मराठी में छोटी कहानी समझना"
+      ],
+      "mr": [
+        "मराठीतील छोटी गोष्ट समजून घेणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MR_RETELL",
+    "subject": "Marathi",
+    "level": 4,
+    "prerequisites": [
+      "MR_COMPREHENSION"
+    ],
+    "labels": {
+      "en": "Retelling a story in Marathi",
+      "hi": "मराठी में कहानी अपने शब्दों में सुनाना",
+      "mr": "मराठीतील गोष्ट स्वतःच्या शब्दांत सांगणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. राम घरी गेला.",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। राम घरी गेला.",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. राम घरी गेला."
+    },
+    "keywords": {
+      "en": [
+        "retelling a story in marathi"
+      ],
+      "hi": [
+        "मराठी में कहानी अपने शब्दों में सुनाना"
+      ],
+      "mr": [
+        "मराठीतील गोष्ट स्वतःच्या शब्दांत सांगणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "MR_WRITE",
+    "subject": "Marathi",
+    "level": 4,
+    "prerequisites": [
+      "MR_DICTATION"
+    ],
+    "labels": {
+      "en": "Writing short sentences in Marathi",
+      "hi": "मराठी में छोटे वाक्य लिखना",
+      "mr": "मराठीतील छोटी वाक्ये लिहिणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. घर",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। घर",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. घर"
+    },
+    "keywords": {
+      "en": [
+        "writing short sentences in marathi"
+      ],
+      "hi": [
+        "मराठी में छोटे वाक्य लिखना"
+      ],
+      "mr": [
+        "मराठीतील छोटी वाक्ये लिहिणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "HI_LETTERS",
+    "subject": "Hindi",
+    "level": 1,
+    "prerequisites": [],
+    "labels": {
+      "en": "Recognising letters in Hindi",
+      "hi": "हिंदी में अक्षर पहचानना",
+      "mr": "हिंदीतील अक्षरे ओळखणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. क, म, स",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। क, म, स",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. क, म, स"
+    },
+    "keywords": {
+      "en": [
+        "recognising letters in hindi"
+      ],
+      "hi": [
+        "हिंदी में अक्षर पहचानना"
+      ],
+      "mr": [
+        "हिंदीतील अक्षरे ओळखणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "HI_MATRAS",
+    "subject": "Hindi",
+    "level": 1,
+    "prerequisites": [
+      "HI_LETTERS"
+    ],
+    "labels": {
+      "en": "Reading vowel signs in Hindi",
+      "hi": "हिंदी में मात्राएँ पढ़ना",
+      "mr": "हिंदीतील मात्रा वाचणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. क, का, कि",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। क, का, कि",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. क, का, कि"
+    },
+    "keywords": {
+      "en": [
+        "reading vowel signs in hindi"
+      ],
+      "hi": [
+        "हिंदी में मात्राएँ पढ़ना"
+      ],
+      "mr": [
+        "हिंदीतील मात्रा वाचणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "HI_WORDS",
+    "subject": "Hindi",
+    "level": 2,
+    "prerequisites": [
+      "HI_MATRAS"
+    ],
+    "labels": {
+      "en": "Reading simple words in Hindi",
+      "hi": "हिंदी में सरल शब्द पढ़ना",
+      "mr": "हिंदीतील सोपे शब्द वाचणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. घर, कमल",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। घर, कमल",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. घर, कमल"
+    },
+    "keywords": {
+      "en": [
+        "reading simple words in hindi"
+      ],
+      "hi": [
+        "हिंदी में सरल शब्द पढ़ना"
+      ],
+      "mr": [
+        "हिंदीतील सोपे शब्द वाचणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "HI_SENTENCES",
+    "subject": "Hindi",
+    "level": 2,
+    "prerequisites": [
+      "HI_WORDS"
+    ],
+    "labels": {
+      "en": "Reading sentences in Hindi",
+      "hi": "हिंदी में वाक्य पढ़ना",
+      "mr": "हिंदीतील वाक्ये वाचणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. राम घर चला।",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। राम घर चला।",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. राम घर चला।"
+    },
+    "keywords": {
+      "en": [
+        "reading sentences in hindi"
+      ],
+      "hi": [
+        "हिंदी में वाक्य पढ़ना"
+      ],
+      "mr": [
+        "हिंदीतील वाक्ये वाचणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "HI_COPY",
+    "subject": "Hindi",
+    "level": 2,
+    "prerequisites": [
+      "HI_LETTERS"
+    ],
+    "labels": {
+      "en": "Copying words in Hindi",
+      "hi": "हिंदी में देखकर शब्द लिखना",
+      "mr": "हिंदीतील पाहून शब्द लिहिणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. घर, फूल",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। घर, फूल",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. घर, फूल"
+    },
+    "keywords": {
+      "en": [
+        "copying words in hindi"
+      ],
+      "hi": [
+        "हिंदी में देखकर शब्द लिखना"
+      ],
+      "mr": [
+        "हिंदीतील पाहून शब्द लिहिणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "HI_DICTATION",
+    "subject": "Hindi",
+    "level": 3,
+    "prerequisites": [
+      "HI_WORDS"
+    ],
+    "labels": {
+      "en": "Writing from dictation in Hindi",
+      "hi": "हिंदी में सुनकर लिखना",
+      "mr": "हिंदीतील ऐकून लिहिणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. घर, पानी",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। घर, पानी",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. घर, पानी"
+    },
+    "keywords": {
+      "en": [
+        "writing from dictation in hindi"
+      ],
+      "hi": [
+        "हिंदी में सुनकर लिखना"
+      ],
+      "mr": [
+        "हिंदीतील ऐकून लिहिणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "HI_COMPREHENSION",
+    "subject": "Hindi",
+    "level": 3,
+    "prerequisites": [
+      "HI_SENTENCES"
+    ],
+    "labels": {
+      "en": "Understanding a short story in Hindi",
+      "hi": "हिंदी में छोटी कहानी समझना",
+      "mr": "हिंदीतील छोटी गोष्ट समजून घेणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. राम घर चला।",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। राम घर चला।",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. राम घर चला।"
+    },
+    "keywords": {
+      "en": [
+        "understanding a short story in hindi"
+      ],
+      "hi": [
+        "हिंदी में छोटी कहानी समझना"
+      ],
+      "mr": [
+        "हिंदीतील छोटी गोष्ट समजून घेणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "HI_RETELL",
+    "subject": "Hindi",
+    "level": 4,
+    "prerequisites": [
+      "HI_COMPREHENSION"
+    ],
+    "labels": {
+      "en": "Retelling a story in Hindi",
+      "hi": "हिंदी में कहानी अपने शब्दों में सुनाना",
+      "mr": "हिंदीतील गोष्ट स्वतःच्या शब्दांत सांगणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. राम घर चला।",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। राम घर चला।",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. राम घर चला।"
+    },
+    "keywords": {
+      "en": [
+        "retelling a story in hindi"
+      ],
+      "hi": [
+        "हिंदी में कहानी अपने शब्दों में सुनाना"
+      ],
+      "mr": [
+        "हिंदीतील गोष्ट स्वतःच्या शब्दांत सांगणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "HI_WRITE",
+    "subject": "Hindi",
+    "level": 4,
+    "prerequisites": [
+      "HI_DICTATION"
+    ],
+    "labels": {
+      "en": "Writing short sentences in Hindi",
+      "hi": "हिंदी में छोटे वाक्य लिखना",
+      "mr": "हिंदीतील छोटी वाक्ये लिहिणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. घर",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। घर",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. घर"
+    },
+    "keywords": {
+      "en": [
+        "writing short sentences in hindi"
+      ],
+      "hi": [
+        "हिंदी में छोटे वाक्य लिखना"
+      ],
+      "mr": [
+        "हिंदीतील छोटी वाक्ये लिहिणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "EN_ALPHABET",
+    "subject": "English",
+    "level": 1,
+    "prerequisites": [],
+    "labels": {
+      "en": "English alphabet",
+      "hi": "अंग्रेज़ी वर्णमाला",
+      "mr": "इंग्रजी मुळाक्षरे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. A, M, S",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। A, M, S",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. A, M, S"
+    },
+    "keywords": {
+      "en": [
+        "english alphabet"
+      ],
+      "hi": [
+        "अंग्रेज़ी वर्णमाला"
+      ],
+      "mr": [
+        "इंग्रजी मुळाक्षरे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "EN_SOUNDS",
+    "subject": "English",
+    "level": 1,
+    "prerequisites": [
+      "EN_ALPHABET"
+    ],
+    "labels": {
+      "en": "English letter sounds",
+      "hi": "अंग्रेज़ी अक्षरों की ध्वनियाँ",
+      "mr": "इंग्रजी अक्षरांचे आवाज"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. sun, map",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। sun, map",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. sun, map"
+    },
+    "keywords": {
+      "en": [
+        "english letter sounds"
+      ],
+      "hi": [
+        "अंग्रेज़ी अक्षरों की ध्वनियाँ"
+      ],
+      "mr": [
+        "इंग्रजी अक्षरांचे आवाज"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "EN_WORDS",
+    "subject": "English",
+    "level": 2,
+    "prerequisites": [
+      "EN_SOUNDS"
+    ],
+    "labels": {
+      "en": "Simple English words",
+      "hi": "अंग्रेज़ी के सरल शब्द",
+      "mr": "सोपे इंग्रजी शब्द"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. cat, pen",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। cat, pen",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. cat, pen"
+    },
+    "keywords": {
+      "en": [
+        "simple english words"
+      ],
+      "hi": [
+        "अंग्रेज़ी के सरल शब्द"
+      ],
+      "mr": [
+        "सोपे इंग्रजी शब्द"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "EN_COPY",
+    "subject": "English",
+    "level": 2,
+    "prerequisites": [
+      "EN_ALPHABET"
+    ],
+    "labels": {
+      "en": "Copying English words",
+      "hi": "देखकर अंग्रेज़ी शब्द लिखना",
+      "mr": "पाहून इंग्रजी शब्द लिहिणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. cat, sun",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। cat, sun",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. cat, sun"
+    },
+    "keywords": {
+      "en": [
+        "copying english words"
+      ],
+      "hi": [
+        "देखकर अंग्रेज़ी शब्द लिखना"
+      ],
+      "mr": [
+        "पाहून इंग्रजी शब्द लिहिणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "EN_SENTENCES",
+    "subject": "English",
+    "level": 3,
+    "prerequisites": [
+      "EN_WORDS"
+    ],
+    "labels": {
+      "en": "Short English sentences",
+      "hi": "अंग्रेज़ी के छोटे वाक्य",
+      "mr": "छोटी इंग्रजी वाक्ये"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. I see a cat.",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। I see a cat.",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. I see a cat."
+    },
+    "keywords": {
+      "en": [
+        "short english sentences"
+      ],
+      "hi": [
+        "अंग्रेज़ी के छोटे वाक्य"
+      ],
+      "mr": [
+        "छोटी इंग्रजी वाक्ये"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "EN_DIRECTIONS",
+    "subject": "English",
+    "level": 4,
+    "prerequisites": [
+      "EN_WORDS"
+    ],
+    "labels": {
+      "en": "Following English instructions",
+      "hi": "अंग्रेज़ी के आसान निर्देश समझना",
+      "mr": "इंग्रजीतील सोप्या सूचना समजणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. Point to the door.",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। Point to the door.",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. Point to the door."
+    },
+    "keywords": {
+      "en": [
+        "following english instructions"
+      ],
+      "hi": [
+        "अंग्रेज़ी के आसान निर्देश समझना"
+      ],
+      "mr": [
+        "इंग्रजीतील सोप्या सूचना समजणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "EN_MATCH",
+    "subject": "English",
+    "level": 2,
+    "prerequisites": [
+      "EN_WORDS"
+    ],
+    "labels": {
+      "en": "Matching English words to pictures",
+      "hi": "अंग्रेज़ी शब्दों को चित्रों से मिलाना",
+      "mr": "इंग्रजी शब्द चित्रांशी जुळवणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. cat, sun",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। cat, sun",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. cat, sun"
+    },
+    "keywords": {
+      "en": [
+        "matching english words to pictures"
+      ],
+      "hi": [
+        "अंग्रेज़ी शब्दों को चित्रों से मिलाना"
+      ],
+      "mr": [
+        "इंग्रजी शब्द चित्रांशी जुळवणे"
+      ]
+    },
+    "reviewed": false
+  },
+  {
+    "id": "EN_INTRO",
+    "subject": "English",
+    "level": 4,
+    "prerequisites": [
+      "EN_SENTENCES"
+    ],
+    "labels": {
+      "en": "Introducing oneself in English",
+      "hi": "अंग्रेज़ी में अपना परिचय देना",
+      "mr": "इंग्रजीत स्वतःची ओळख करून देणे"
+    },
+    "probe_activity": {
+      "en": "Try this example together, then invite the child to try a similar one. My name is…",
+      "hi": "यह उदाहरण साथ में करें, फिर बच्चे को ऐसा ही एक और उदाहरण दें। My name is…",
+      "mr": "हे उदाहरण एकत्र सोडवा, मग मुलाला असेच दुसरे उदाहरण द्या. My name is…"
+    },
+    "keywords": {
+      "en": [
+        "introducing oneself in english"
+      ],
+      "hi": [
+        "अंग्रेज़ी में अपना परिचय देना"
+      ],
+      "mr": [
+        "इंग्रजीत स्वतःची ओळख करून देणे"
+      ]
+    },
+    "reviewed": false
+  }
+]
