@@ -1,0 +1,17 @@
+{
+  "marathi.webm": {
+    "text": "ती वस्तू मोजणे स्वतः करते. हातच्याची बेरीज मदतीने करते. वजाबाकी अजून शिकवली नाही.",
+    "language": "mr",
+    "confidence": 1
+  },
+  "hindi.webm": {
+    "text": "वह वस्तुएँ गिनना अपने आप करती है। हासिल वाला जोड़ मदद से करती है। घटाव अभी नहीं सिखाया।",
+    "language": "hi",
+    "confidence": 1
+  },
+  "mixed.webm": {
+    "text": "She can do counting objects on her own. Carry madat lagte. Subtraction tried nahi.",
+    "language": "mixed",
+    "confidence": 1
+  }
+}
