@@ -123,6 +123,26 @@ summary { cursor: pointer; min-height: 48px; padding: .7rem 0; }
 .journey { border-inline-start: 2px solid var(--line); padding-left: 1.3rem; margin-left: .5rem; }
 .journey li { position: relative; padding-bottom: 1rem; }
 .journey li::before { content: ""; position: absolute; left: -1.66rem; top: .42rem; width: .65rem; height: .65rem; background: var(--primary); border-radius: 50%; }
+.recorder { text-align: center; justify-items: center; border-radius: 1rem; background: var(--soft); padding: 1rem; }
+.recorder audio, .review-grid audio { width: 100%; max-width: 26rem; }
+.waveform { width: min(100%, 27rem); color: var(--primary); }
+.timer { font-variant-numeric: tabular-nums; font-weight: 750; font-size: 1.5rem; }
+.mic-button { min-height: 62px; border-radius: 2rem; }
+.review-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; align-items: start; }
+.status-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; align-items: start; }
+.status-column { border: 1px solid var(--line); border-radius: .8rem; padding: .45rem; min-height: 4rem; }
+.status-column h3 { letter-spacing: 0; }
+.skill-row { font-size: .84rem; padding: .35rem; overflow-wrap: anywhere; }
+.skill-row select { font-size: .78rem; padding-inline: .35rem; }
+.skill-picker { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.evidence-mark { border-radius: .24rem; padding: .05rem .18rem; color: inherit; background: var(--gray); }
+.evidence-mark[data-state=independent] { background: var(--green); }
+.evidence-mark[data-state=with_help] { background: var(--yellow); }
+button.evidence-mark { min-height: 48px; }
+.transcript { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2; }
+.trace-result { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .78rem; }
+@media (max-width: 950px) { .review-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 540px) { .status-columns { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 780px) { .hero, .two { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .header-inner, .footer, .page { width: calc(100% - 1.5rem); } .header-inner { gap: .3rem; } .header-controls { gap: .25rem; } .header-controls .button { padding-inline: .7rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

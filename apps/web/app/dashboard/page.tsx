@@ -5,6 +5,8 @@ import { ArrowRight, Mic, Plus, Search } from "lucide-react";
 import { useCallback, useState } from "react";
 import { api, dateLabel, type Child, type HandoverSummary, type Teacher } from "../../lib/api";
 import { useLoad } from "../../lib/use-load";
+import { cacheRoster, cachedRoster, principal } from "../../lib/queue";
+import { QueueStatus } from "../../components/queue-status";
 import { useCopy, useSettings } from "../../components/providers";
 import { Empty, Loading, Problem } from "../../components/states";
 import { Button } from "../../components/ui/button";
@@ -13,9 +15,18 @@ export default function Dashboard() {
   const copy = useCopy();
   const { lang } = useSettings();
   const [search, setSearch] = useState("");
-  const load = useCallback(() => Promise.all([
-    api<Teacher>("/me"), api<Child[]>("/children"), api<HandoverSummary[]>("/handovers"),
-  ]), []);
+  const load = useCallback(async (): Promise<[Teacher, Child[], HandoverSummary[]]> => {
+    const owner = principal();
+    if (!navigator.onLine && owner) {
+      return [{ id: owner, name: "", centre: "", centre_id: 0, language_pref: "en" },
+        await cachedRoster(owner), []];
+    }
+    const [teacher, children, handovers] = await Promise.all([
+      api<Teacher>("/me"), api<Child[]>("/children"), api<HandoverSummary[]>("/handovers"),
+    ]);
+    await cacheRoster(teacher.id, children).catch(() => undefined);
+    return [teacher, children, handovers];
+  }, []);
   const { data, error, loading, retry } = useLoad(load);
   if (loading) return <Loading />;
   if (!data) return <div className="page stack"><Problem message={error} retry={retry} />
@@ -28,12 +39,15 @@ export default function Dashboard() {
 
   return <div className="page stack-lg">
     <div className="row between">
-      <div className="stack"><p className="muted">{teacher.centre}</p><h1>{copy("Hello", "नमस्ते", "नमस्कार")}, {teacher.name}</h1></div>
+      <div className="stack"><p className="muted">{teacher.centre}</p><h1>{teacher.name
+        ? copy("Hello", "नमस्ते", "नमस्कार") + ", " + teacher.name
+        : copy("Dashboard", "डैशबोर्ड", "डॅशबोर्ड")}</h1></div>
       <div className="row">
         <Button asChild variant="secondary"><Link href="/children/new"><Plus size={18} />{copy("Add child", "बच्चा जोड़ें", "मूल जोडा")}</Link></Button>
         <Button asChild><Link href="/handover/new"><Mic size={18} />{copy("New handover", "नया कार्ड", "नवीन हस्तांतरण")}</Link></Button>
       </div>
     </div>
+    <QueueStatus />
     <div className="two">
       <section className="panel stack">
         <h2>{copy("Children", "बच्चे", "मुले")}</h2>
