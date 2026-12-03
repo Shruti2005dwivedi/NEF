@@ -6,12 +6,13 @@ from datetime import timedelta
 from threading import Lock
 from time import monotonic
 
-from fastapi import APIRouter, HTTPException, Request, Response
-from sqlalchemy import select
+from fastapi import APIRouter, File, HTTPException, Request, Response, UploadFile
+from sqlalchemy import select, update
 
 from app.config import settings
 from app.models import Card, CardView, Centre, Child, FollowUp, Handover, utc_now
 from app.routers.common import Actor, Db, audit, handover_for, rows_for
+from app.routers.handovers import note_input
 from app.schemas import FollowUpInput, Share
 from app.security import signed_token, token_digest, token_subject
 from app.services.cards.pdf import render_pdf
@@ -111,6 +112,16 @@ def share_card(card_id: int, body: Share, actor: Actor, db: Db):
             "qr_png": qr_png(link(token)), "expires_at": row.expires_at}
 
 
+@router.get("/cards/{card_id}/share")
+def active_share(card_id: int, actor: Actor, db: Db):
+    row, handover = approved_card(db, actor, card_id)
+    card_data(db, row, handover)
+    if not active(row) or not row.short_code:
+        return None
+    url = link(row.short_code)
+    return {"code": row.short_code, "url": url, "qr_png": qr_png(url), "expires_at": row.expires_at}
+
+
 @router.post("/cards/{card_id}/revoke")
 def revoke_card(card_id: int, actor: Actor, db: Db):
     row, handover = approved_card(db, actor, card_id)
@@ -150,6 +161,47 @@ def public_followup(credential: str, body: FollowUpInput, request: Request, db: 
     db.add(FollowUp(child_id=handover.child_id, text=body.text))
     db.commit()
     return {"saved": True}
+
+
+@router.post("/public/card/{credential}/followups/audio", status_code=201)
+def public_followup_audio(credential: str, request: Request, db: Db, audio: UploadFile = File()):
+    rate_limit(request)
+    row = resolve(db, credential)
+    handover = db.get(Handover, row.handover_id)
+    card_data(db, row, handover)
+    path, _, _ = note_input(audio, None, None, "auto")
+    db.add(FollowUp(child_id=handover.child_id, audio_path=path))
+    db.commit()
+    return {"saved": True}
+
+
+@router.post("/public/card/{credential}/receive")
+def receive_card(credential: str, request: Request, actor: Actor, db: Db):
+    rate_limit(request)
+    row = resolve(db, credential)
+    handover = db.get(Handover, row.handover_id)
+    card_data(db, row, handover)
+    child = db.get(Child, handover.child_id)
+    if handover.to_centre_id == actor.centre_id and child.centre_id == actor.centre_id:
+        return {"child_id": child.id}
+    if child.centre_id != handover.from_centre_id or handover.to_centre_id:
+        raise HTTPException(409, "This handover already has a receiving centre.")
+    if actor.centre_id == handover.from_centre_id:
+        raise HTTPException(409, "Sign in as a teacher at the receiving centre.")
+    code = request.headers.get("X-Child-Code", "").strip().upper()
+    if not re.fullmatch(r"[A-Z0-9]{6,16}", code) or not secrets.compare_digest(code, child.pseudonym_code):
+        raise HTTPException(403, "Confirm the child code with the sending teacher.")
+    moved = db.execute(update(Child).where(
+        Child.id == child.id, Child.centre_id == handover.from_centre_id,
+        Child.consent_status == "granted",
+    ).values(centre_id=actor.centre_id))
+    if moved.rowcount != 1:
+        raise HTTPException(409, "The child’s centre or consent changed. Reload this card.")
+    handover.to_centre_id = actor.centre_id
+    db.add(CardView(card_id=row.id, viewer_teacher_id=actor.id, acknowledged=True))
+    audit(db, actor.id, "handover_received", f"handover:{handover.id}")
+    db.commit()
+    return {"child_id": child.id}
 
 
 @router.get("/lookup")

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, Download, Mic } from "lucide-react";
 import { useCopy, useSettings } from "../../../components/providers";
 import { Empty, Loading, Problem } from "../../../components/states";
 import { Button } from "../../../components/ui/button";
-import { api, dateLabel, post, saveFile, type Child, type Skill, type Timeline } from "../../../lib/api";
+import { api, dateLabel, download, post, saveFile, type Child, type Skill, type Timeline } from "../../../lib/api";
 import { useLoad } from "../../../lib/use-load";
 
 export default function Profile({ params }: { params: { id: string } }) {
@@ -22,6 +22,8 @@ export default function Profile({ params }: { params: { id: string } }) {
   const [busy, setBusy] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [actionError, setActionError] = useState("");
+  const [replyAudio, setReplyAudio] = useState<{ id: number; url: string }>();
+  useEffect(() => () => { if (replyAudio) URL.revokeObjectURL(replyAudio.url); }, [replyAudio]);
 
   async function action(work: () => Promise<void>) {
     setBusy(true); setActionError("");
@@ -48,12 +50,20 @@ export default function Profile({ params }: { params: { id: string } }) {
         {[...timeline.handovers].reverse().map((item) => <li key={item.id}>
           <strong>{item.from_centre}</strong><p className="muted">{dateLabel(item.created_at, lang)}</p>
           {item.skills_gained.length > 0 && <p>{copy("New independent skills", "नए स्वतंत्र कौशल", "नवीन स्वतंत्र कौशल्ये")} · {item.skills_gained.map((id) => skills.find((skill) => skill.id === id)?.labels[lang] ?? id).join(", ")}</p>}
-          <Button asChild variant="ghost"><Link href={`/handover/${item.id}/${["approved", "shared"].includes(item.status) ? "card" : "review"}`}>{copy("Open handover", "कार्ड खोलें", "हस्तांतरण उघडा")}</Link></Button>
+          {item.from_centre_id === child.centre_id && <Button asChild variant="ghost"><Link href={`/handover/${item.id}/${["approved", "shared"].includes(item.status) ? "card" : "review"}`}>{copy("Open handover", "कार्ड खोलें", "हस्तांतरण उघडा")}</Link></Button>}
         </li>)}
       </ol>
       {timeline.followups.length > 0 && <div className="stack">
         <h3>{copy("Follow-ups", "बाद की टिप्पणियाँ", "पुढील नोंदी")}</h3>
-        {timeline.followups.map((item) => <div key={item.id}><p>{item.text}</p><small className="muted">{dateLabel(item.created_at, lang)}</small></div>)}
+        {timeline.followups.map((item) => <div key={item.id}>
+          {item.text && <p>{item.text}</p>}
+          {item.has_audio && (replyAudio?.id === item.id ? <audio controls src={replyAudio.url} />
+            : <div><Button variant="secondary" disabled={busy} onClick={() => action(async () => {
+              const blob = await download(path + "/followups/" + item.id + "/audio");
+              setReplyAudio({ id: item.id, url: URL.createObjectURL(blob) });
+            })}>{copy("Load recording", "रिकॉर्डिंग खोलें", "ध्वनिमुद्रण उघडा")}</Button></div>)}
+          <small className="muted">{dateLabel(item.created_at, lang)}</small>
+        </div>)}
       </div>}
     </section>
     <section className="panel stack">

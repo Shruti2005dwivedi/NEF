@@ -1,4 +1,6 @@
 from datetime import timedelta
+from io import BytesIO
+import wave
 
 import pytest
 from fastapi.testclient import TestClient
@@ -62,4 +64,48 @@ def test_handover_flow(api, languages):
         session.scalar(select(Card)).expires_at = utc_now() - timedelta(seconds=1)
         session.commit()
     assert client.get("/public/card/" + fresh["token"]).status_code == 404
+
+
+def test_receiving_centre_and_audio_followup(api, tmp_path, monkeypatch):
+    client, _ = api
+    monkeypatch.chdir(tmp_path)
+
+    def headers_for(account):
+        token = client.post("/auth/login", json={
+            "email": f"{account}@shikshasetu.test", "password": "learning-demo",
+        }).json()["access_token"]
+        return {"Authorization": f"Bearer {token}"}
+
+    sending = headers_for("demo")
+    receiving = headers_for("receiver")
+    child = client.get("/children", headers=sending).json()[0]
+    draft = client.post("/handovers", headers=sending, data={
+        "child_id": child["id"], "sample": "hindi.webm",
+    }).json()
+    path = f"/handovers/{draft['id']}"
+    assert client.post(path + "/process", headers=sending).status_code == 200
+    card = client.post(path + "/approve", headers=sending, json={"languages": ["en", "hi"]}).json()
+    share = client.post(f"/cards/{card['card_id']}/share", headers=sending, json={}).json()
+    public = f"/public/card/{share['token']}"
+    assert client.post(public + "/receive", headers=receiving).status_code == 403
+    assert client.post(public + "/receive", headers=receiving | {
+        "X-Child-Code": child["pseudonym_code"],
+    }).status_code == 200
+    profile = f"/children/{child['id']}"
+    assert client.get(profile, headers=sending).status_code == 404
+    assert client.get(profile, headers=receiving).status_code == 200
+    recording = BytesIO()
+    with wave.open(recording, "wb") as audio:
+        audio.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
+        audio.writeframes(b"\x00\x00" * 800)
+    note = client.post(public + "/followups/audio", files={
+        "audio": ("reply.wav", recording.getvalue(), "audio/wav"),
+    })
+    assert note.status_code == 201
+    timeline = client.get(profile + "/timeline", headers=receiving).json()
+    assert timeline["handovers"][0]["from_centre_id"] != client.get(profile, headers=receiving).json()["centre_id"]
+    followup = timeline["followups"][0]
+    assert followup["has_audio"]
+    result = client.get(f"{profile}/followups/{followup['id']}/audio", headers=receiving)
+    assert result.content == recording.getvalue()
 

@@ -22,6 +22,9 @@ def seed(demo: bool = False) -> None:
             session.flush()
             session.add(Teacher(name="Asha", email="demo@shikshasetu.test", centre_id=centre.id,
                                 language_pref="en", password_hash=password_hash("learning-demo")))
+            session.add(Teacher(name="Kiran", email="receiver@shikshasetu.test",
+                                centre_id=receiving.id, language_pref="hi",
+                                password_hash=password_hash("learning-demo")))
             for name, code, language in (("Meera", "MEERA001", "mr"), ("Aman", "AMAN0001", "hi"),
                                          ("Tara", "TARA0001", "en")):
                 session.add(Child(first_name=name, pseudonym_code=code, age_band="5–7",

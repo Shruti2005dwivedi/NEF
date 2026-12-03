@@ -2,6 +2,7 @@ import secrets
 from datetime import timedelta
 
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
 from sqlalchemy import delete, select
 
 from app.models import AuditLog, Card, Centre, Child, FollowUp, Handover, Teacher, utc_now
@@ -88,7 +89,7 @@ def consent(child_id: int, body: Consent, actor: Actor, db: Db):
 
 
 def timeline_for(db, row):
-    previous: set[str] = set()
+    previous: set[str] | None = None
     handovers = []
     for handover in db.scalars(select(Handover).where(
         Handover.child_id == row.id
@@ -96,16 +97,19 @@ def timeline_for(db, row):
         skills = {observation.skill_id for observation in rows_for(db, handover.id)
                   if observation.status == "independent"}
         approved = handover.approved_at is not None
-        handovers.append(serialize(handover, "id", "status", "created_at", "approved_at") | {
+        handovers.append(serialize(handover, "id", "status", "created_at", "approved_at",
+                                   "from_centre_id") | {
             "from_centre": db.get(Centre, handover.from_centre_id).name,
-            "skills_gained": sorted(skills - previous) if approved and previous else [],
+            "skills_gained": sorted(skills - previous) if approved and previous is not None else [],
         })
         if approved:
             previous = skills
     followups = db.scalars(select(FollowUp).where(FollowUp.child_id == row.id)
                            .order_by(FollowUp.created_at))
     return {"handovers": handovers,
-            "followups": [serialize(item, "id", "text", "created_at") for item in followups]}
+            "followups": [serialize(item, "id", "text", "created_at") | {
+                "has_audio": bool(item.audio_path),
+            } for item in followups]}
 
 
 @router.get("/children/{child_id}/timeline")
@@ -154,6 +158,15 @@ def follow_up(child_id: int, body: FollowUpInput, actor: Actor, db: Db):
     db.add(item)
     db.commit()
     return serialize(item, "id", "text", "created_at")
+
+
+@router.get("/children/{child_id}/followups/{followup_id}/audio")
+def followup_audio(child_id: int, followup_id: int, actor: Actor, db: Db):
+    child = child_for(db, actor, child_id)
+    item = db.get(FollowUp, followup_id)
+    if child.consent_status != "granted" or not item or item.child_id != child.id or not item.audio_path:
+        raise HTTPException(404, "Recording unavailable.")
+    return FileResponse(item.audio_path, headers={"Cache-Control": "no-store"})
 
 
 @router.get("/skills")

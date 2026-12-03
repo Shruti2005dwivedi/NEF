@@ -28,8 +28,8 @@ export type Handover = HandoverSummary & {
 };
 export type Skill = { id: string; labels: Record<Language, string>; probe_activity: Record<Language, string>; level: number; prerequisites: string[] };
 export type Timeline = {
-  handovers: (HandoverSummary & { from_centre: string; skills_gained: string[] })[];
-  followups: { id: number; text: string; created_at: string }[];
+  handovers: (HandoverSummary & { from_centre: string; from_centre_id: number; skills_gained: string[] })[];
+  followups: { id: number; text: string | null; created_at: string; has_audio: boolean }[];
 };
 
 export function getToken() {

@@ -7,7 +7,7 @@ from app.routers import cards, handovers, teachers
 app = FastAPI(title="Shiksha Setu")
 app.add_middleware(
     CORSMiddleware, allow_origins=[settings.web_origin], allow_methods=["*"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_headers=["Authorization", "Content-Type", "X-Child-Code"],
 )
 app.include_router(teachers.router)
 app.include_router(handovers.router)

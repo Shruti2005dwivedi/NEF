@@ -141,6 +141,18 @@ summary { cursor: pointer; min-height: 48px; padding: .7rem 0; }
 button.evidence-mark { min-height: 48px; }
 .transcript { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2; }
 .trace-result { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .78rem; }
+.share-qr { border: 1px solid var(--line); border-radius: .6rem; background: white; }
+.share-code { font-size: 1.65rem; letter-spacing: .2em; }
+.card-preview section { gap: .35rem; }
+@media print {
+  @page { size: A5; margin: 12mm; }
+  .header, .footer, .no-print, .toast-region, .skip-link { display: none !important; }
+  .page.print-page, .print-page .two { display: block; width: 100%; padding: 0; }
+  body, .panel, .notice, .status-chip { background: white !important; color: black !important; box-shadow: none; }
+  .share-panel { margin-top: .6rem; border: 0; }
+  .share-panel img { width: 85px; height: 85px; }
+  .card-preview > section, .status-chip, .share-panel { break-inside: avoid; }
+}
 @media (max-width: 950px) { .review-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 540px) { .status-columns { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 780px) { .hero, .two { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
