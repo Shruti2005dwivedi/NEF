@@ -11,8 +11,11 @@ services:
       ADMIN_EMAILS: ${ADMIN_EMAILS:-demo@shikshasetu.test}
       EVAL_RESULTS: /eval/results.json
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_MODEL: ${SARVAM_MODEL:-saarika:v2.5}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
     ports:
       - "8000:8000"
     volumes:

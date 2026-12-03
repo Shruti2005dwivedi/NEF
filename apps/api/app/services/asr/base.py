@@ -14,6 +14,7 @@ class Transcript(BaseModel):
     language: str
     confidence: float | None = Field(default=None, ge=0, le=1)
     words: list[Word] = Field(default_factory=list)
+    segments: list[Word] = Field(default_factory=list)
 
 
 class ASR(Protocol):

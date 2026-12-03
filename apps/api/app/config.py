@@ -14,6 +14,12 @@ class Settings(BaseSettings):
     jwt_secret: str = ""
     admin_emails: str = "demo@shikshasetu.test"
     eval_results: str = "../../eval/results.json"
+    sarvam_api_key: str = ""
+    groq_api_key: str = ""
+    anthropic_api_key: str = ""
+    sarvam_model: str = "saarika:v2.5"
+    groq_model: str = "llama-3.3-70b-versatile"
+    anthropic_model: str = "claude-haiku-5-5"
 
 
 settings = Settings()

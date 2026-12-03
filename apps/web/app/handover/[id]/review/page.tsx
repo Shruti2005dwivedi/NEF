@@ -141,8 +141,18 @@ export default function Review({ params }: { params: { id: string } }) {
       const draft = await api<Handover>(path + "/rerecord", { method: "POST", body: form });
       setData([draft, skills]); setPending(undefined); setReplacement(""); setAudio("");
     }
-    const next = await api<Handover>(path + "/process", post());
-    setData([next, skills]);
+    const timer = window.setInterval(() => api<Handover>(path).then((snapshot) => {
+      if (snapshot.status === "processing") setData([snapshot, skills]);
+    }).catch(() => undefined), 950);
+    try {
+      const next = await api<Handover>(path + "/process", post());
+      setData([next, skills]);
+    } catch (reason) {
+      await api<Handover>(path).then((snapshot) => setData([snapshot, skills])).catch(() => undefined);
+      throw reason;
+    } finally {
+      window.clearInterval(timer);
+    }
   }
 
   return <div className="page stack-lg">
@@ -151,7 +161,10 @@ export default function Review({ params }: { params: { id: string } }) {
       <h1>{copy("Review the handover", "कार्ड की समीक्षा करें", "हस्तांतरण तपासा")}</h1>
       {approved && <div><Button asChild><Link href={path.replace("/handovers/", "/handover/") + "/card"}>{copy("Open approved card", "मंज़ूर कार्ड खोलें", "मंजूर कार्ड उघडा")}</Link></Button></div>}
       {actionError && <Problem message={actionError} />}
-      {record.status === "processing" && <p role="status" className="notice">{copy("Processing the note…", "नोट पर काम हो रहा है…", "नोंदीवर प्रक्रिया सुरू आहे…")}</p>}
+      {(record.status === "processing" || (busy && record.status === "draft")) && <p role="status" className="notice">
+        {copy("Processing the note…", "नोट पर काम हो रहा है…", "नोंदीवर प्रक्रिया सुरू आहे…")}
+        {record.trace.length > 0 && " · " + (traceName[record.trace.at(-1)!.step] ?? "")}
+      </p>}
       {(record.status === "draft" || record.needs_rerecord) && <div className="panel stack">
         <p>{record.needs_rerecord ? copy("The note needs a clearer recording or a typed replacement.", "स्पष्ट रिकॉर्डिंग या लिखा हुआ नोट चाहिए।", "अधिक स्पष्ट ध्वनिमुद्रण किंवा टाइप केलेली नोंद आवश्यक आहे.")
           : copy("This note is ready to process. In demo mode, use a sample or a typed note.", "नोट तैयार है। डेमो में नमूना या लिखा हुआ नोट इस्तेमाल करें।", "नोंद तयार आहे. डेमोमध्ये नमुना किंवा टाइप केलेली नोंद वापरा.")}</p>
@@ -235,6 +248,11 @@ export default function Review({ params }: { params: { id: string } }) {
           </div>
         </details>
         {!approved && <div className="row">
+          {flags.length > 0 && <Button variant="secondary" disabled={!editable} onClick={() => action(async () => {
+            await persist();
+            const checked = await api<Handover>(path + "/validate", post({ languages }));
+            setData([checked, skills]);
+          })}>{copy("Recheck translation", "अनुवाद फिर जाँचें", "भाषांतर पुन्हा तपासा")}</Button>}
           <Button variant="secondary" disabled={!pending || busy} onClick={() => action(async () => {
             await persist(); toast(copy("Changes saved", "बदलाव सहेजे गए", "बदल जतन झाले"));
           })}><Check size={17} />{copy("Save changes", "बदलाव सहेजें", "बदल जतन करा")}</Button>

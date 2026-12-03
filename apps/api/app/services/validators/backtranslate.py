@@ -9,6 +9,9 @@ STATUS_LABELS: dict[Status, dict[str, str]] = {
 
 
 class MockBacktranslation:
+    def statuses(self, lines: list[tuple[str, str]]) -> list[Status | None]:
+        return [self.status(line, language) for line, language in lines]
+
     def status(self, line: str, language: str) -> Status | None:
         heading, _, _ = line.partition(" · ")
         return next((status for status, labels in STATUS_LABELS.items()

@@ -2,6 +2,7 @@ import mimetypes
 import secrets
 from pathlib import Path
 
+import httpx
 from fastapi import APIRouter, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from sqlalchemy import delete, select, update
@@ -11,11 +12,10 @@ from app.config import settings
 from app.models import Card, Centre, Child, Handover, Observation, utc_now
 from app.routers.common import Actor, Db, audit, child_for, handover_for, rows_for, serialize
 from app.schemas import Approval, Edits
-from app.services.asr.mock import MockASR
 from app.services.cards.renderer import render_card
-from app.services.extract.rule_based import RuleBased
+from app.services.provider_http import ProviderError
+from app.services.providers import asr_provider, backtranslator, extractor
 from app.services.taxonomy import TAXONOMY, load_data
-from app.services.validators.backtranslate import MockBacktranslation
 from app.services.validators.pipeline import process, validate_translation
 
 
@@ -153,31 +153,43 @@ def process_handover(handover_id: int, actor: Actor, db: Db):
     require_consent(db, row)
     if row.status != "draft":
         return response_for(db, row)
-    if (settings.asr, settings.llm, settings.backtranslation) != ("mock", "rule_based", "mock"):
-        raise HTTPException(503, "The configured provider is unavailable.")
     claim = db.execute(update(Handover).where(Handover.id == row.id, Handover.status == "draft")
                        .values(status="processing"))
     if claim.rowcount != 1:
         db.rollback()
         return response_for(db, row)
     db.commit()
+    asr_name = "mock" if row.transcript or not row.audio_path else settings.asr
+
+    def progress(entries):
+        row.trace = list(entries)
+        db.commit()
+
     try:
-        transcript = MockASR().transcribe(
-            text=row.transcript, filename=row.audio_filename if not row.audio_path else None,
-            hint=row.language_hint or "en",
+        transcript = asr_provider(asr_name).transcribe(
+            text=row.transcript,
+            filename=Path(row.audio_path).name if row.audio_path else row.audio_filename,
+            audio=Path(row.audio_path).read_bytes() if row.audio_path else None,
+            hint=row.language_hint or "auto",
         )
-        result = process(transcript, RuleBased())
+        result = process(transcript, extractor(settings.llm),
+                         translator=backtranslator(settings.backtranslation), progress=progress)
+    except (ProviderError, httpx.HTTPError, KeyError, TypeError) as error:
+        row.status = "draft"
+        db.commit()
+        raise HTTPException(502, "Could not process the note with the configured provider.") from error
     except ValueError as error:
         row.status = "draft"
         db.commit()
-        raise HTTPException(422, str(error)) from error
+        message = str(error) if type(error) is ValueError else "The provider returned an invalid structured response."
+        raise HTTPException(422, message) from error
     except Exception:
         row.status = "draft"
         db.commit()
         raise
     row.transcript = transcript.text
     row.language_detected = transcript.language
-    row.asr_provider = settings.asr
+    row.asr_provider = asr_name
     row.llm_provider = settings.llm
     row.trace = result.trace
     row.needs_rerecord = result.needs_rerecord
@@ -188,6 +200,27 @@ def process_handover(handover_id: int, actor: Actor, db: Db):
     audit(db, actor.id, "handover_processed", f"handover:{row.id}")
     db.commit()
     return response_for(db, row)
+
+
+@router.post("/{handover_id}/validate")
+def validate_handover(handover_id: int, body: Approval, actor: Actor, db: Db):
+    row = handover_for(db, actor, handover_id)
+    require_consent(db, row)
+    if row.status != "needs_review" or len(set(body.languages)) != 2:
+        raise HTTPException(409, "Choose two different languages for a handover in review.")
+    flags = check_translation(rows_for(db, row.id), body.languages)
+    row.trace = [entry for entry in row.trace if entry["step"] != "backtranslation"] + [
+        {"step": "backtranslation", "passed": not flags, "flags": flags},
+    ]
+    db.commit()
+    return response_for(db, row, body.languages)
+
+
+def check_translation(observations, languages):
+    try:
+        return validate_translation(observations, languages, backtranslator(settings.backtranslation))
+    except (ProviderError, httpx.HTTPError, KeyError, TypeError, ValueError) as error:
+        raise HTTPException(502, "Translation verification could not finish. Try again.") from error
 
 
 @router.patch("/{handover_id}/observations")
@@ -231,8 +264,12 @@ def approve(handover_id: int, body: Approval, actor: Actor, db: Db):
     observations = rows_for(db, row.id)
     if not observations:
         raise HTTPException(409, "Add at least one skill before approving.")
-    flags = validate_translation(observations, body.languages, MockBacktranslation())
+    flags = check_translation(observations, body.languages)
     if flags:
+        row.trace = [entry for entry in row.trace if entry["step"] != "backtranslation"] + [
+            {"step": "backtranslation", "passed": False, "flags": flags},
+        ]
+        db.commit()
         raise HTTPException(409, {"message": "Translation mismatch", "flags": flags})
     accepted = db.execute(update(Handover).where(
         Handover.id == row.id, Handover.status == "needs_review",

@@ -1,4 +1,5 @@
 import re
+from collections.abc import Callable
 from typing import Any
 
 from pydantic import BaseModel, Field, ValidationError
@@ -43,25 +44,52 @@ def extract_with_retry(extractor: Extractor, transcript: str) -> Extraction:
 
 
 def validate_translation(observations, languages, translator) -> list[dict]:
-    flags = []
+    inputs = []
     for row in observations:
-        for language in set(languages) - {"en"}:
+        for language in sorted(set(languages) - {"en"}):
             label = TAXONOMY[row.skill_id]["labels"][language]
             line = f"{STATUS_LABELS[row.status][language]} · {label}"
-            if translator.status(line, language) != row.status or has_banned_terms(line):
-                flags.append({"skill_id": row.skill_id, "language": language})
-    return flags
+            inputs.append((row, line, language))
+    translated = translator.statuses([(line, language) for _, line, language in inputs])
+    return [{"skill_id": row.skill_id, "language": language}
+            for (row, line, language), status in zip(inputs, translated, strict=True)
+            if status != row.status or has_banned_terms(line)]
+
+
+def audio_alignment(transcript: Transcript):
+    for timestamps, punctuation in (
+        (transcript.words, ".,!?।"),
+        (transcript.segments, ""),
+    ):
+        cursor = 0
+        for word in timestamps:
+            content = word.text.strip()
+            if punctuation:
+                content = content.strip(punctuation)
+            if not content:
+                continue
+            match = re.search(r"(?<!\w)" + re.escape(content) + r"(?!\w)",
+                              transcript.text[cursor:], flags=re.IGNORECASE)
+            if match:
+                start, end = cursor + match.start(), cursor + match.end()
+                yield start, end, word
+                cursor = end
 
 
 def process(
-    transcript: Transcript, extractor: Extractor, languages=("en", "mr"), translator=None
+    transcript: Transcript, extractor: Extractor, languages=("en", "mr"), translator=None,
+    progress: Callable[[list[dict]], None] | None = None,
 ) -> Result:
-    rerecord = transcript.confidence is not None and transcript.confidence < 0.65
+    rerecord = not transcript.text.strip() or (transcript.confidence is not None and transcript.confidence < 0.65)
     trace = [{"step": "asr", "result": transcript.model_dump(), "passed": not rerecord}]
+    if progress:
+        progress(trace)
     extraction = extract_with_retry(extractor, transcript.text)
     trace.append({"step": "extraction", "result": extraction.model_dump(), "passed": True})
+    if progress:
+        progress(trace)
     observations: dict[str, Observation] = {}
-    word_spans = list(re.finditer(r"\S+", transcript.text))
+    timings = list(audio_alignment(transcript))
     for candidate in extraction.observations:
         skill_id = candidate.skill_id
         span = evidence_span(transcript.text, candidate.evidence_quote)
@@ -88,16 +116,17 @@ def process(
         trace.append({"step": "banned_terms", "skill_id": skill_id, "passed": clean})
         if not clean:
             continue
-        aligned = [word for match, word in zip(word_spans, transcript.words)
-                   if match.start() < end and match.end() > start and match.group() == word.text]
+        aligned = [word for left, right, word in timings if left < end and right > start]
         row = Observation(
             skill_id=skill_id, status=status, evidence_quote=quote, confidence=candidate.confidence,
-            start_ms=aligned[0].start_ms if aligned else None,
-            end_ms=aligned[-1].end_ms if aligned else None, validator_notes=notes,
+            start_ms=min(word.start_ms for word in aligned) if aligned else None,
+            end_ms=max(word.end_ms for word in aligned) if aligned else None, validator_notes=notes,
         )
         earlier = observations.get(skill_id)
         if earlier is None or status == "not_assessed":
             observations[skill_id] = row
+    if progress:
+        progress(trace)
     flags = validate_translation(list(observations.values()), languages, translator or MockBacktranslation())
     trace.append({"step": "backtranslation", "passed": not flags, "flags": flags})
     return Result(
