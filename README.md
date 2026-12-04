@@ -23,6 +23,12 @@ On Windows without Make, run `docker compose -f docker-compose.yml -f docker-com
 
 Demo notes, names, and activity are synthetic. Use a disposable demo database. The default mock ASR understands the built-in samples and typed notes. Use a live ASR provider to transcribe a new recording.
 
+## Host the public demo
+
+Import this repository as a Blueprint in the [Render dashboard](https://dashboard.render.com/blueprints). Select the `main` branch, review the single free web service, then deploy. Render supplies the HTTPS URL. Select **Try demo** there to use the seeded records.
+
+The hosted demo uses synthetic data and a disposable SQLite database. Render's free service can sleep when idle, and local data can reset when the service restarts. Use only sample or invented records in the public demo. [Render free tier](https://render.com/docs/free)
+
 ## Screenshots
 
 | Landing | Teacher review | Receiving teacher |

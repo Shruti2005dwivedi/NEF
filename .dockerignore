@@ -1,0 +1,11 @@
+.git
+.venv
+**/.env*
+**/node_modules
+**/.next
+**/__pycache__
+**/storage
+**/*.db
+**/test-results
+**/playwright-report
+**/.coverage

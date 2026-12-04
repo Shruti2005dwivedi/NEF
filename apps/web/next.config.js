@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const config = {
+  async rewrites() {
+    const upstream = process.env.INTERNAL_API_URL;
+    return upstream
+      ? [{ source: "/api/:path*", destination: `${upstream}/:path*` }]
+      : [];
+  },
   async headers() {
     return [
       {
