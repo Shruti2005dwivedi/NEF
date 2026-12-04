@@ -1,4 +1,4 @@
-const SHELL = "shiksha-shell-v3";
+const SHELL = "shiksha-shell-v4";
 const ROUTES = new Set(["/", "/login", "/dashboard", "/handover/new", "/scan", "/privacy"]);
 const SYNC = "shiksha-handovers";
 

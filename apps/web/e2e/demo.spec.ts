@@ -48,6 +48,9 @@ test("demo teacher shares and opens a bilingual card", async ({ page, context },
   await receiver.goto(shared!);
   await expect(receiver.getByRole("heading", { name: "Start here" })).toBeVisible();
   await expect(receiver.getByRole("heading", { name: "Suggested first activity" })).toBeVisible();
+  await receiver.getByLabel("Card language").selectOption("both");
+  await expect(receiver.locator(".card-preview [lang=mr]").first()).toBeVisible();
+  await receiver.getByLabel("Card language").selectOption("en");
   await screenshot(receiver, "start-here");
   await receiver.getByRole("button", { name: "I used this" }).click();
   await expect(receiver.getByRole("button", { name: "Marked as used" })).toBeDisabled();

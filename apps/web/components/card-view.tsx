@@ -10,17 +10,27 @@ export function localized(labels: Labels, lang: Language) {
   return labels[lang] ?? labels.en ?? labels.hi ?? labels.mr ?? "";
 }
 
-export function CardView({ card, bilingual = false }: { card: Card; bilingual?: boolean }) {
+export function CardView({
+  card,
+  bilingual = false,
+  language,
+}: {
+  card: Card;
+  bilingual?: boolean;
+  language?: Language;
+}) {
   const copy = useCopy();
   const { lang } = useSettings();
   const labels = (value: Labels) =>
-    bilingual
-      ? card.languages.map((key) => (
-          <span key={key} lang={key} className="block">
-            {value[key]}
-          </span>
-        ))
-      : localized(value, lang);
+    bilingual ? (
+      card.languages.map((key) => (
+        <span key={key} lang={key} className="block">
+          {value[key]}
+        </span>
+      ))
+    ) : (
+      <span lang={language ?? lang}>{localized(value, language ?? lang)}</span>
+    );
 
   return (
     <article className="panel stack card-preview">

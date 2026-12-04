@@ -11,17 +11,23 @@ import {
   Mic,
   ScanLine,
   Share2,
+  AudioLines,
+  Languages,
+  Compass,
+  ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
-import { useCopy } from "../components/providers";
+import { useCopy, useSettings } from "../components/providers";
 import { useDemoLogin } from "../components/shell";
 import { Button } from "../components/ui/button";
 
 export default function Home() {
   const copy = useCopy();
+  const { lang, setLang } = useSettings();
   const login = useDemoLogin();
   const reduceMotion = useReducedMotion();
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState<"send" | "receive">("send");
   const steps = [
     [
       Mic,
@@ -61,9 +67,13 @@ export default function Home() {
     ],
   ] as const;
   return (
-    <div className="page stack-lg">
+    <div className="page landing">
       <section className="hero">
-        <div className="stack">
+        <div className="hero-content stack">
+          <a href="#how-it-works" className="hero-jump">
+            <Compass size={16} />
+            {copy("See how it works", "देखें यह कैसे काम करता है", "हे कसे चालते ते पाहा")}
+          </a>
           <h1>
             {copy("Every move can keep", "हर बदलाव में", "स्थलांतर झाले तरी")}{" "}
             <span>{copy("learning going.", "सीखना जारी रहे।", "शिकणे सुरू राहो.")}</span>
@@ -96,14 +106,64 @@ export default function Home() {
               </Link>
             </Button>
           </div>
+          <div
+            className="hero-languages"
+            role="group"
+            aria-label={copy("Read this page in", "यह पेज इस भाषा में पढ़ें", "हे पान या भाषेत वाचा")}
+          >
+            <Languages size={17} aria-hidden="true" />
+            {(
+              [
+                ["en", "English"],
+                ["hi", "हिन्दी"],
+                ["mr", "मराठी"],
+              ] as const
+            ).map(([code, name]) => (
+              <button
+                key={code}
+                lang={code}
+                type="button"
+                aria-pressed={lang === code}
+                onClick={() => setLang(code)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="hero-art">
+          <div className="preview-toolbar">
+            <span>{copy("Explore the handover", "कार्ड की झलक", "हस्तांतरण पाहा")}</span>
+            <div
+              className="preview-tabs"
+              role="group"
+              aria-label={copy("Preview view", "पूर्वावलोकन चुनें", "पूर्वदृश्य निवडा")}
+            >
+              <button type="button" aria-pressed={view === "send"} onClick={() => setView("send")}>
+                {copy("Sending", "भेजना", "पाठवणे")}
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === "receive"}
+                onClick={() => setView("receive")}
+              >
+                {copy("Receiving", "पाना", "स्वीकारणे")}
+              </button>
+            </div>
+          </div>
           <div className="panel hero-card stack">
-            <div className="step-icon">
-              <ClipboardCheck size={22} />
+            <div className="preview-meta">
+              <div className="step-icon">
+                {view === "send" ? <ClipboardCheck size={22} /> : <Compass size={22} />}
+              </div>
+              <span>{copy("Sample card", "नमूना कार्ड", "नमुना कार्ड")}</span>
             </div>
             <div>
-              <h2>{copy("Learning handover", "सीखने का कार्ड", "अध्ययन हस्तांतरण")}</h2>
+              <h2>
+                {view === "send"
+                  ? copy("Learning handover", "सीखने का कार्ड", "अध्ययन हस्तांतरण")
+                  : copy("Start here", "यहाँ से शुरू करें", "इथून सुरू करा")}
+              </h2>
               <p className="muted">Meera · Udaan Learning Centre</p>
             </div>
             <div className="status-chip" data-state="independent">
@@ -122,10 +182,36 @@ export default function Home() {
                 "वजाबाकी अजून करून पाहिली नाही",
               )}
             </div>
+            {view === "receive" && (
+              <div className="preview-activity">
+                <strong>{copy("Try together", "साथ में आज़माएँ", "एकत्र करून पाहा")}</strong>
+                <p>
+                  {copy(
+                    "Set out five objects and invite the learner to count them.",
+                    "पाँच वस्तुएँ रखें और बच्चे को उन्हें गिनने दें।",
+                    "पाच वस्तू मांडा आणि मुलाला त्या मोजायला सांगा.",
+                  )}
+                </p>
+              </div>
+            )}
+          </div>
+          <div className="preview-foot">
+            {view === "send" ? <AudioLines size={18} /> : <ShieldCheck size={18} />}
+            {view === "send"
+              ? copy(
+                  "Voice or text → reviewed card",
+                  "आवाज़ या लिखित नोट → जाँचा हुआ कार्ड",
+                  "ध्वनी किंवा मजकूर → तपासलेले कार्ड",
+                )
+              : copy(
+                  "Reviewed by a teacher before sharing",
+                  "साझा करने से पहले शिक्षक ने जाँचा",
+                  "शेअर करण्यापूर्वी शिक्षकांनी तपासले",
+                )}
           </div>
         </div>
       </section>
-      <section className="panel stat">
+      <section className="panel stat impact-strip">
         <strong>55%</strong>
         <div>
           <p>
@@ -140,15 +226,15 @@ export default function Home() {
           </a>
         </div>
       </section>
-      <section className="stack">
+      <section className="stack journey-section" id="how-it-works">
         <h2>{copy("How it works", "यह कैसे काम करता है", "हे कसे चालते")}</h2>
         <div className="steps">
           {steps.map(([Icon, title, text], index) => (
             <motion.article
               key={title}
               className="panel stack"
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduceMotion ? false : { y: 12 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: reduceMotion ? 0 : index * 0.1 }}
             >

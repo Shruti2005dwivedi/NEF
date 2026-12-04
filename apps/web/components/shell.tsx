@@ -7,6 +7,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { api, getToken, post, setToken, type Language, type Session } from "../lib/api";
 import { useCopy, useSettings } from "./providers";
 import { Button } from "./ui/button";
+import { Assistant } from "./assistant";
 
 export function Brand() {
   return (
@@ -102,9 +103,15 @@ export function Shell({ children }: { children: ReactNode }) {
               value={lang}
               onChange={(event) => setLang(event.target.value as Language)}
             >
-              <option value="en">EN</option>
-              <option value="hi">हिं</option>
-              <option value="mr">मरा</option>
+              <option value="en" lang="en">
+                English
+              </option>
+              <option value="hi" lang="hi">
+                हिन्दी
+              </option>
+              <option value="mr" lang="mr">
+                मराठी
+              </option>
             </select>
             <Button
               variant="ghost"
@@ -138,6 +145,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <Brand />
         <Link href="/privacy">{copy("Privacy", "गोपनीयता", "गोपनीयता")}</Link>
       </footer>
+      <Assistant />
     </>
   );
 }

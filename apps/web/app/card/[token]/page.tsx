@@ -9,7 +9,7 @@ import { useCopy, useSettings } from "../../../components/providers";
 import { Loading, Problem } from "../../../components/states";
 import { Button } from "../../../components/ui/button";
 import { VoiceRecorder } from "../../../components/voice-recorder";
-import { api, getToken, post, type Card } from "../../../lib/api";
+import { api, getToken, post, type Card, type Language } from "../../../lib/api";
 import { useLoad } from "../../../lib/use-load";
 
 export default function Receiver({ params }: { params: { token: string } }) {
@@ -27,6 +27,7 @@ export default function Receiver({ params }: { params: { token: string } }) {
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState("");
   const [childCode, setChildCode] = useState("");
+  const [cardLanguage, setCardLanguage] = useState<Language | "both">();
 
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
@@ -56,6 +57,11 @@ export default function Receiver({ params }: { params: { token: string } }) {
       </div>
     );
   const card = data;
+  const defaultLanguage = card.languages.includes(lang) ? lang : card.languages[0];
+  const selected =
+    cardLanguage === "both" || (cardLanguage && card.languages.includes(cardLanguage))
+      ? cardLanguage
+      : defaultLanguage;
 
   function readCard() {
     if (!window.speechSynthesis) {
@@ -73,7 +79,7 @@ export default function Receiver({ params }: { params: { token: string } }) {
       setSpeaking(false);
       return;
     }
-    const language = card.languages.includes(lang) ? lang : card.languages[0];
+    const language = selected === "both" ? defaultLanguage : selected;
     const text = [
       card.first_name,
       card.from_centre,
@@ -132,7 +138,34 @@ export default function Receiver({ params }: { params: { token: string } }) {
             : copy("Read aloud", "पढ़कर सुनाएँ", "मोठ्याने वाचा")}
         </Button>
       </div>
-      <CardView card={card} />
+      <div className="card-language-control">
+        <label htmlFor="card-language">
+          {copy("Card language", "कार्ड की भाषा", "कार्डची भाषा")}
+        </label>
+        <select
+          id="card-language"
+          value={selected}
+          onChange={(event) => {
+            window.speechSynthesis?.cancel();
+            setSpeaking(false);
+            setCardLanguage(event.target.value as Language | "both");
+          }}
+        >
+          {card.languages.map((language) => (
+            <option lang={language} key={language} value={language}>
+              {{ en: "English", hi: "हिन्दी", mr: "मराठी" }[language]}
+            </option>
+          ))}
+          {card.languages.length > 1 && (
+            <option value="both">{copy("Both languages", "दोनों भाषाएँ", "दोन्ही भाषा")}</option>
+          )}
+        </select>
+      </div>
+      <CardView
+        card={card}
+        bilingual={selected === "both"}
+        language={selected === "both" ? defaultLanguage : selected}
+      />
       <div className="stack">
         {actionError && <Problem message={actionError} />}
         <div>

@@ -6,6 +6,7 @@ import { Pwa } from "../components/pwa";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/noto-sans-devanagari";
 import "./globals.css";
+import "./refresh.css";
 
 export const metadata: Metadata = {
   title: "Shiksha Setu",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
 };
-export const viewport: Viewport = { themeColor: "#3d3387" };
+export const viewport: Viewport = { themeColor: "#263a2d" };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
